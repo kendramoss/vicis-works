@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Vicis Works is built</title>
+<meta name="description" content="The technical design of Vicis Works: a Forge app for Jira, Confluence and Rovo with a rule-based handover, a read-and-sign safety gate for people and AI agents, plant memory and MCP tools.">
+<meta property="og:title" content="How Vicis Works is built">
+<meta property="og:image" content="https://kendramoss.github.io/vicis-works/img/vicis-diagram-platform.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="w">
+  <a class="brand" href="index.html"><span class="mark" aria-hidden="true">V</span>Vicis Works</a>
+  <nav aria-label="Site"><a href="index.html">Product</a><a href="index.html#start">Get started</a><a class="on" href="technical.html" aria-current="page">Technical</a></nav>
+</div></header>
+
+<main class="w doc">
+  <nav class="toc" aria-label="On this page"><b>On this page</b>
+    <a href="#glance">At a glance</a><a href="#arch">Architecture</a><a href="#modules">Forge modules</a><a href="#build">Building a handover</a><a href="#rank">Ranking rules</a><a href="#gate">The safety gate</a><a href="#memory">Plant memory</a><a href="#data">Data model</a><a href="#tools">Rovo actions and MCP</a><a href="#security">Security</a><a href="#tests">Testing</a><a href="#limits">Limits</a>
+  </nav>
+  <article>
+    <h1>How Vicis Works is built</h1>
+    <p class="intro">One Forge app on Jira, Confluence and Rovo. No outside servers, no AI model deciding what matters, and one safety check that every way in goes through.</p>
+
+    <h2 id="glance">At a glance</h2>
+    <div class="facts">
+      <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
+      <div><b>0</b><span>Outside network calls (no egress)</span></div>
+      <div><b>5</b><span>Rovo actions, also MCP tools</span></div>
+      <div><b>77</b><span>Automated tests</span></div>
+      <div><b>Node 22</b><span>arm64, 256 MB</span></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
+      <tr><td>Shift Board</td><td>Jira global page in Forge UI Kit (<code>@forge/react</code>), native render</td></tr>
+      <tr><td>Happened before? panel</td><td>Jira issue glance in UI Kit</td></tr>
+      <tr><td>Handover builder</td><td>Hourly <code>scheduledTrigger</code></td></tr>
+      <tr><td>Vicis</td><td><code>rovo:agent</code> with 5 actions</td></tr>
+      <tr><td>MCP tools</td><td><code>rovo:mcp</code>: the same 5 actions, for any MCP client</td></tr>
+      <tr><td>Storage</td><td>Forge key-value storage (<code>@forge/kvs</code>)</td></tr>
+      <tr><td>Record</td><td>Confluence pages through the Confluence REST API</td></tr>
+      <tr><td>Hosting</td><td>The Forge CLI reports the app as eligible for Runs on Atlassian</td></tr>
+    </tbody></table></div>
+
+    <h2 id="arch">Architecture</h2>
+    <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety gate and the permission checks live in one place, so no surface can behave differently from the others.</p>
+    <figure><img src="img/vicis-diagram-platform.png" alt="Inside the Atlassian site: the Jira plant project feeds the Vicis Works Forge app, which posts notes back as comments and publishes pages to Confluence. The app has a Shift Board, a Happened before? panel, an hourly handover builder, the Vicis Rovo agent, Forge storage and MCP tools, all behind one set of service functions. Any MCP client connects from outside." width="2400" height="1320" loading="lazy"><figcaption>One app inside the Atlassian site. Agents connect through the same five actions.</figcaption></figure>
+    <pre><code>src/
+  frontend/   index.jsx (Shift Board), glance.jsx (Happened before?)
+  index.js    Forge entry points: resolver, scheduler, actions
+  resolvers/  board calls: getBoard, refreshBoard, markRead, acknowledge, leaveNote, …
+  actions/    the five Rovo / MCP actions
+  services/   handover, turn, permissions, store, jira, confluence, demo, settings
+  lib/        brief (ranking), shifts (plant time), config, demoStory, match
+skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
+
+    <h2 id="modules">Forge modules</h2>
+    <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Board, End of shift, Settings</td></tr>
+      <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
+      <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Hourly: builds and publishes the handover of any shift that has ended</td></tr>
+      <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis, with a prompt that leads with safety and never confirms on a person's behalf</td></tr>
+      <tr><td>rovo:mcp</td><td><code>vicis-mcp</code></td><td>The five actions as MCP tools</td></tr>
+      <tr><td>function</td><td>7 handlers</td><td>Resolver, scheduler, and one handler per action</td></tr>
+    </tbody></table></div>
+
+    <h2 id="build">Building a handover</h2>
+    <ol>
+      <li><b>Plant time.</b> Shifts follow the plant's own time zone, daylight saving included: three 8-hour or two 12-hour shifts, starting at any hour. Each shift has a key like <code>2026-12-08-C</code>.</li>
+      <li><b>Read Jira.</b> When a shift ends, the hourly job searches the plant project for what was open, raised, updated or closed during it.</li>
+      <li><b>Rank.</b> Plain rules order the open items and pick the Must know list (below).</li>
+      <li><b>Check for repeats.</b> Each item on a machine is matched against that machine's last 120 days.</li>
+      <li><b>Store and publish.</b> The handover is saved in Forge storage and published as a Confluence page, kept as it was handed over.</li>
+      <li><b>Open fast.</b> The board shows the stored handover at once. If it is more than 15 minutes old, it is rebuilt in the background while people read.</li>
+    </ol>
+
+    <h2 id="rank">Ranking rules</h2>
+    <p>The order comes from code, not from an AI model, so the same Jira data always gives the same handover, and the board works with Rovo turned off.</p>
+    <figure><img src="img/vicis-diagram-ranking.png" alt="The kind of problem sets the order: safety 1,000 points, line down 900, quality hold 700, breakdown 600, other task 200. Within one kind: highest priority +30, high +15, touched this shift +10, each extra shift open +5 up to +25." width="2400" height="1240" loading="lazy"></figure>
+    <pre><code>let s = CATEGORY_WEIGHT[issue.category] * 10;          // safety 100, line-down 90, …
+s += PRIORITY_BONUS[priority] ?? 0;                     // highest 30, high 15
+if (touchedThisShift) s += 10;
+s += Math.min(25, (shiftsOpen - 1) * 5);
+
+// Must know: the top three, plus every other open safety or line-down item.
+const mustKnow = ranked.filter(
+  (i, n) =&gt; n &lt; 3 || i.category === 'safety' || i.category === 'line-down',
+);</code></pre>
+    <p>The most an item can add is 65 points, less than the smallest gap between two kinds (100), so a breakdown can never outrank a safety issue.</p>
+
+    <h2 id="gate">The safety gate</h2>
+    <p>To take the turn, the incoming supervisor confirms each Must know item. The rule is enforced in the service layer, so it holds on the board, in Rovo and over MCP alike.</p>
+    <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It can't confirm for them.</figcaption></figure>
+    <h3>Only one person can take the turn</h3>
+    <p>A read-then-write would let two people who press at once both win. The turn is saved with a conditional write instead, so the second one fails and that person is told who has it:</p>
+    <pre><code>await kvs.set(ackKey(shiftKey), ack, { keyPolicy: 'FAIL_IF_EXISTS' });</code></pre>
+
+    <h2 id="memory">Plant memory</h2>
+    <figure><img src="img/vicis-diagram-memory.png" alt="Moulder-07 timeline: a pump trip 88 days ago, a failing thermocouple and blocked filter 41 days ago, and tonight's overheat, with Happened before? showing 2 times in 120 days and last time's fix." width="2400" height="1160" loading="lazy"></figure>
+    <ul>
+      <li><b>Same machine:</b> the <code>machine-…</code> label, e.g. <code>machine-moulder-07</code>.</li>
+      <li><b>Same kind of problem:</b> breakdowns and line-down issues count as the same kind (a failure); safety and quality are matched separately.</li>
+      <li><b>Window:</b> the last 120 days.</li>
+      <li><b>The fix:</b> the last comment on the closed issue. Confluence pages with the same machine label are linked as known fixes.</li>
+    </ul>
+
+    <h2 id="data">Data model</h2>
+    <h3>In Jira: nothing new to fill in</h3>
+    <div class="tw"><table><thead><tr><th>Plant idea</th><th>Jira field</th></tr></thead><tbody>
+      <tr><td>Production line</td><td>Component, e.g. <code>Line 3</code></td></tr>
+      <tr><td>Kind of problem</td><td>Label: <code>safety</code>, <code>line-down</code>, <code>quality-hold</code>, <code>breakdown</code>, or the plant's own labels set in Settings</td></tr>
+      <tr><td>Machine</td><td>Label starting <code>machine-</code></td></tr>
+      <tr><td>Signed note</td><td>Comment on the issue, signed with the author's name</td></tr>
+      <tr><td>Real event times (demo only)</td><td>Issue property <code>vicis</code>, since Jira can't back-date an issue</td></tr>
+    </tbody></table></div>
+    <h3>In Forge storage</h3>
+    <div class="tw"><table><thead><tr><th>Key</th><th>Holds</th></tr></thead><tbody>
+      <tr><td><code>brief:{project}:{shift}</code></td><td>The handover as built</td></tr>
+      <tr><td><code>ack:{project}:{shift}</code></td><td>Who took the turn, and when (conditional write)</td></tr>
+      <tr><td><code>reads:{project}:{shift}:{account}</code></td><td>Which Must know items this person has ticked</td></tr>
+      <tr><td><code>notes:{project}:{shift}</code></td><td>Notes for the next shift</td></tr>
+      <tr><td><code>latest:{project}</code></td><td>The newest handover's shift key</td></tr>
+      <tr><td><code>projectId:{project}</code></td><td>Cached project id for permission checks</td></tr>
+    </tbody></table></div>
+
+    <h2 id="tools">Rovo actions and MCP tools</h2>
+    <div class="tw"><table><thead><tr><th>Action</th><th>Type</th><th>Inputs</th><th>What it does</th></tr></thead><tbody>
+      <tr><td>get-shift-brief</td><td>Read</td><td><code>shift</code>: latest, current or a key</td><td>Line status, Must know, safety issues, carry-overs, notes, gaps, who took the turn</td></tr>
+      <tr><td>get-carry-overs</td><td>Read</td><td><code>line</code> (optional)</td><td>Everything still open, longest-open first</td></tr>
+      <tr><td>get-line-history</td><td>Read</td><td><code>line</code>, <code>machine</code>, <code>days</code> (default 120)</td><td>Past incidents, how they were fixed, related Confluence pages</td></tr>
+      <tr><td>take-the-turn</td><td>Update</td><td><code>mustKnowRead</code>: confirmed keys</td><td>Records the turn, or returns the items still to confirm</td></tr>
+      <tr><td>leave-handover-note</td><td>Create</td><td><code>note</code>, <code>issueKey</code> (optional)</td><td>Saves a note for the next shift, and posts it on the issue if one is named</td></tr>
+    </tbody></table></div>
+    <p>An open skill file, <code>skills/vicis-works/SKILL.md</code>, tells any agent how to run a handover with these tools: lead with safety, cite issue keys, and never confirm or write anything the person didn't ask for. To use the MCP tools, a site admin turns on tools for the app at admin.atlassian.com.</p>
+
+    <h2 id="security">Security and permissions</h2>
+    <ul>
+      <li><b>Who is asking:</b> taken only from the identity Atlassian passes with the call. A call without one gets nothing.</li>
+      <li><b>The app reads and writes as itself</b> and checks the person's own Jira permissions on every call (browse, comment, admin), using Jira's permission check API.</li>
+      <li><b>Fail open for reading, closed for writing:</b> if Jira can't answer a permission check, people can still read the handover, so a safety item is never hidden at shift change, but every change is refused.</li>
+      <li><b>Admins only:</b> Plant settings and demo data.</li>
+      <li><b>No egress:</b> the app declares no outside network access. Plant data stays in the Atlassian site.</li>
+    </ul>
+    <div class="tw"><table><thead><tr><th>Scopes</th><th>Why</th></tr></thead><tbody>
+      <tr><td>read:jira-work, read:jira-user</td><td>Read the plant project and people's names</td></tr>
+      <tr><td>write:jira-work</td><td>Post signed notes as comments</td></tr>
+      <tr><td>storage:app</td><td>Handovers, turns, ticks and notes</td></tr>
+      <tr><td>read/write:page, read:space, search:confluence</td><td>Publish handover pages and find known-fix pages</td></tr>
+      <tr><td>manage:jira-project, manage:jira-configuration, write:project, write:project.component, write:space, write/read:label, write:confluence-content</td><td>Set up demo data: the project, its lines, the issues, the space and labelled pages</td></tr>
+    </tbody></table></div>
+
+    <h2 id="tests">Testing</h2>
+    <p>77 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <ul>
+      <li>Shift maths across time zones, daylight saving and both shift patterns</li>
+      <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
+      <li>The safety gate on every path, and two people taking the turn at the same moment</li>
+      <li>Permission checks, including a failed check (read allowed, writes refused)</li>
+      <li>Plant memory matching, the Rovo and MCP actions, Confluence pages and the demo story</li>
+    </ul>
+
+    <h2 id="limits">Limits</h2>
+    <ul>
+      <li>It reads a plant's work from Jira. A plant that logs breakdowns only in a separate maintenance system needs those issues in Jira first.</li>
+      <li>One handover per plant per shift. Plants with a supervisor per line would want one per line.</li>
+      <li>It supports the face-to-face handover and the walk of the line. It doesn't replace them, or a plant's own safety procedures.</li>
+    </ul>
+    <p><a class="btn primary" href="index.html#start" style="margin-top:12px">Get started</a></p>
+  </article>
+</main>
+
+<footer><div class="w">
+  <p><b>Vicis Works</b>. <i>Vicis</i> is Latin for "a turn": every shift is a turn.</p>
+  <p>Vicis Works supports the shift handover. It doesn't replace the face-to-face handover, the walk of the line, or your plant's own safety procedures.</p>
+</div></footer>
+</body>
+</html>

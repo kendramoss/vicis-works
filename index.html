@@ -8,78 +8,12 @@
 <meta property="og:title" content="Vicis Works: no shift should start blind">
 <meta property="og:description" content="Shift handovers built from Jira, with a read-and-sign safety check for people and AI agents.">
 <meta property="og:image" content="https://kendramoss.github.io/vicis-works/img/vicis-diagram-gate.png">
-<style>
-:root{--ink:#1b2430;--body:#3a4553;--dim:#5a6573;--line:#d5dbe2;--soft:#f3f5f7;--red:#c8341f;--red-wash:#fff1ee;--blue:#0c66e4;
-  --sans:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:17px/1.6 var(--sans);background:#fff}
-a{color:var(--blue)}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-header.nav{border-bottom:1px solid var(--line)}
-header.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark{width:26px;height:26px;border-radius:6px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:15px}
-.nav nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:15px}
-.nav nav a:hover{color:var(--ink)}
-.hero{padding:72px 0 64px;background:linear-gradient(#eef1f4 1px,transparent 1px) 0 0/100% 32px}
-.hero .w{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}
-.eyebrow{color:var(--red);font-weight:700;font-size:15px;margin:0 0 10px}
-h1{font-size:clamp(38px,5.2vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px}
-.lede{font-size:20px;color:var(--body);margin:0 0 28px;max-width:34em}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
-.shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px -24px rgba(27,36,48,.35);overflow:hidden}
-.shot img{display:block;width:100%;height:auto}
-section{padding:80px 0}
-section.alt{background:var(--soft)}
-h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;margin:0 0 14px}
-.intro{color:var(--body);font-size:19px;max-width:40em;margin:0 0 40px}
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:72px}
-.feat:last-child{margin-bottom:0}
-.feat.flip .txt{order:2}
-.feat h3{font-size:24px;margin:0 0 10px}
-.feat p{color:var(--body);margin:0 0 12px}
-.feat img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--red);background:var(--red-wash);border-radius:4px;padding:2px 8px;margin-bottom:10px}
-.night{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);max-width:760px}
-.night li{position:relative;padding:0 0 26px 28px}
-.night li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:#8a96a6;border:3px solid var(--soft)}
-.night li.now::before{background:var(--red)}
-.night b{display:block;font-variant-numeric:tabular-nums}
-.night span{color:var(--body)}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
-.card h3{font-size:18px;margin:0 0 6px}
-.card p{margin:0;color:var(--body);font-size:15.5px}
-.card q{display:block;margin-top:10px;color:var(--dim);font-size:14.5px;font-style:italic}
-.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 40px;max-width:900px}
-.trust div{border-top:2px solid var(--ink);padding-top:14px}
-.trust h3{font-size:18px;margin:0 0 6px}
-.trust p{margin:0;color:var(--body)}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:12px}
-.steps h3{font-size:18px;margin:0 0 6px}.steps p{margin:0;color:var(--body);font-size:15.5px}
-.wide img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:36px}
-footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:14.5px}
-footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
-footer p{margin:0;max-width:44em}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media(max-width:860px){
-  .hero .w,.feat{grid-template-columns:1fr;gap:28px}.feat.flip .txt{order:0}
-  .grid4{grid-template-columns:1fr 1fr}.steps,.trust{grid-template-columns:1fr}
-  .nav nav{display:none}section{padding:56px 0}.hero{padding:44px 0}}
-@media(max-width:520px){.grid4{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav"><div class="w">
   <a class="brand" href="#"><span class="mark" aria-hidden="true">V</span>Vicis Works</a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#night">One night</a><a href="#trust">Trust</a><a href="#start">Get started</a></nav>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#night">One night</a><a href="#trust">Trust</a><a href="#start">Get started</a><a href="technical.html">Technical</a></nav>
 </div></header>
 
 <main>
@@ -92,6 +26,7 @@ footer p{margin:0;max-width:44em}
       <!-- Add when ready: <a class="btn primary" href="INSTALL_LINK">Install Vicis Works</a> and <a class="btn ghost" href="VIDEO_LINK">Watch the demo</a> -->
       <a class="btn primary" href="#start">Get started</a>
       <a class="btn ghost" href="#night">See one night on Line 3</a>
+      <a class="btn ghost" href="technical.html">How it's built</a>
     </div>
   </div>
   <!-- Swap for the one screenshot: Start of shift tab, two of three items ticked, Take the turn locked. -->
