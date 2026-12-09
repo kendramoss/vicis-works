@@ -34,7 +34,7 @@
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
       <tr><td>Shift Board</td><td>Jira global page in Forge UI Kit (<code>@forge/react</code>), native render</td></tr>
       <tr><td>Happened before? panel</td><td>Jira issue glance in UI Kit</td></tr>
-      <tr><td>Handover builder</td><td>Hourly <code>scheduledTrigger</code></td></tr>
+      <tr><td>Handover builder</td><td><code>scheduledTrigger</code> every 5 minutes</td></tr>
       <tr><td>Vicis</td><td><code>rovo:agent</code> with 5 actions</td></tr>
       <tr><td>MCP tools</td><td><code>rovo:mcp</code>: the same 5 actions, for any MCP client</td></tr>
       <tr><td>Storage</td><td>Forge key-value storage (<code>@forge/kvs</code>)</td></tr>
@@ -44,7 +44,7 @@
 
     <h2 id="arch">Architecture</h2>
     <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety gate and the permission checks live in one place, so no surface can behave differently from the others.</p>
-    <figure><img src="img/vicis-diagram-platform.png" alt="Inside the Atlassian site: the Jira plant project feeds the Vicis Works Forge app, which posts notes back as comments and publishes pages to Confluence. The app has a Shift Board, a Happened before? panel, an hourly handover builder, the Vicis Rovo agent, Forge storage and MCP tools, all behind one set of service functions. Any MCP client connects from outside." width="2400" height="1320" loading="lazy"><figcaption>One app inside the Atlassian site. Agents connect through the same five actions.</figcaption></figure>
+    <figure><img src="img/vicis-diagram-platform.png" alt="Inside the Atlassian site: the Jira plant project feeds the Vicis Works Forge app, which posts notes back as comments and publishes pages to Confluence. The app has a Shift Board, a Happened before? panel, a handover builder that runs every 5 minutes, the Vicis Rovo agent, Forge storage and MCP tools, all behind one set of service functions. Any MCP client connects from outside." width="2400" height="1320" loading="lazy"><figcaption>One app inside the Atlassian site. Agents connect through the same five actions.</figcaption></figure>
     <pre><code>src/
   frontend/   index.jsx (Shift Board), glance.jsx (Happened before?)
   index.js    Forge entry points: resolver, scheduler, actions
@@ -58,7 +58,7 @@ skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
     <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
       <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Lines, End of shift, Settings</td></tr>
       <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
-      <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Hourly: builds and publishes the handover of any shift that has ended</td></tr>
+      <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds and publishes the handover as soon as a shift ends. Checks storage first, so most runs make no Jira call</td></tr>
       <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis, with a prompt that leads with safety and never confirms on a person's behalf</td></tr>
       <tr><td>rovo:mcp</td><td><code>vicis-mcp</code></td><td>The five actions as MCP tools</td></tr>
       <tr><td>function</td><td>7 handlers</td><td>Resolver, scheduler, and one handler per action</td></tr>
@@ -67,7 +67,7 @@ skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
     <h2 id="build">Building a handover</h2>
     <ol>
       <li><b>Plant time.</b> Shifts follow the plant's own time zone, daylight saving included: three 8-hour or two 12-hour shifts, starting at any hour. Each shift has a key like <code>2026-12-08-C</code>.</li>
-      <li><b>Read Jira.</b> When a shift ends, the hourly job searches the plant project for what was open, raised, updated or closed during it.</li>
+      <li><b>Read Jira.</b> When a shift ends, the 5-minute job searches the plant project for what was open, raised, updated or closed during it.</li>
       <li><b>Rank.</b> Plain rules order the open items and pick the Must know list (below).</li>
       <li><b>Check for repeats.</b> Each item on a machine is matched against that machine's last 120 days.</li>
       <li><b>Store and publish.</b> The handover is saved in Forge storage and published as a Confluence page, kept as it was handed over.</li>
