@@ -48,6 +48,10 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;marg
 .trust div{border-top:2px solid var(--ink);padding-top:14px}
 .trust h3{font-size:18px;margin:0 0 6px}
 .trust p{margin:0;color:var(--body)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.case h3{font-size:18px;margin:0 0 6px}.case p{margin:0 0 10px;color:var(--body);font-size:15.5px}
+.case ol{margin:0;padding-left:20px;color:var(--body);font-size:15px}.case li{margin:4px 0}
 .limits{margin:32px 0 0;max-width:900px;color:var(--body);font-size:15.5px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
@@ -60,9 +64,9 @@ footer p{margin:0;max-width:44em}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:860px){
   .hero .w,.feat{grid-template-columns:1fr;gap:28px}.feat.flip .txt{order:0}
-  .grid4{grid-template-columns:1fr 1fr}.steps,.trust{grid-template-columns:1fr}
+  .grid4{grid-template-columns:1fr 1fr}.steps,.trust{grid-template-columns:1fr}.cases{grid-template-columns:1fr 1fr}
   .nav nav{display:none}section{padding:56px 0}.hero{padding:44px 0}}
-@media(max-width:520px){.grid4{grid-template-columns:1fr}}
+@media(max-width:520px){.grid4,.cases{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* technical page */
