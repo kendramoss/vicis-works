@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vicis Works: no shift should start blind</title>
-<meta name="description" content="Shift handovers for the factory floor, built from the work a plant already logs in Jira. The next supervisor reads and signs what matters before taking over, and AI agents go through the same check.">
+<meta name="description" content="Shift handovers for the factory floor, built from the work a plant already logs in Jira. Your agent reads the shift and briefs you. You read and sign what matters, then take over.">
 <meta property="og:title" content="Vicis Works: no shift should start blind">
-<meta property="og:description" content="Shift handovers built from Jira, with a read-and-sign safety check for people and AI agents.">
+<meta property="og:description" content="Shift handovers built from Jira. The agent briefs you, you sign.">
 <meta property="og:image" content="https://kendramoss.github.io/vicis-works/img/vicis-diagram-gate.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav"><div class="w">
   <a class="brand" href="#"><span class="mark" aria-hidden="true">V</span>Vicis Works</a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#night">One night</a><a href="#trust">Trust</a><a href="#start">Get started</a><a href="technical.html">Technical</a></nav>
+  <nav aria-label="Page"><a href="#features">Features</a><a href="#different">How it's different</a><a href="#night">One night</a><a href="#trust">Trust</a><a href="#start">Get started</a><a href="technical.html">Technical</a></nav>
 </div></header>
 
 <main>
@@ -21,7 +21,7 @@
   <div>
     <p class="eyebrow">Shift handover for the factory floor</p>
     <h1>No shift should start blind.</h1>
-    <p class="lede">Vicis Works builds every shift handover from the work your plant already logs in Jira. The next supervisor reads and signs what matters before taking over, and AI agents go through the same check.</p>
+    <p class="lede">Vicis Works builds every shift handover from the work your plant already logs in Jira. Your agent reads the shift and briefs you. You read and sign what matters, then take over.</p>
     <div class="btns">
       <!-- Add when ready: <a class="btn primary" href="INSTALL_LINK">Install Vicis Works</a> and <a class="btn ghost" href="VIDEO_LINK">Watch the demo</a> -->
       <a class="btn primary" href="#start">Get started</a>
@@ -49,13 +49,25 @@
     <img src="img/vicis-diagram-memory.png" alt="Moulder-07 timeline: a pump trip 88 days ago, a failing thermocouple and blocked filter 41 days ago, and tonight's overheat, with last time's fix shown." loading="lazy">
   </div>
   <div class="feat">
-    <div class="txt"><span class="tag">A check AI can't skip</span><h3>People and agents, one rule</h3>
-      <p>Ask Vicis in Rovo, or any AI agent connected through MCP, such as Claude, to take the turn. Nothing is recorded until the person has confirmed each must-know item. The agent can't confirm for them.</p></div>
+    <div class="txt"><span class="tag">The agent briefs you, you sign</span><h3>Your agent does the work. You make the call.</h3>
+      <p>Ask Vicis in Rovo, or any AI agent connected through MCP, such as Claude, to brief you on the last shift, draft your handover, or sign you in for the next one. When you take over, the agent shows you each must-know item and you confirm it yourself, the same way as on the Shift Board.</p></div>
     <img src="img/vicis-diagram-gate.png" alt="One safety check for people and agents: the Shift Board, Vicis in Rovo and any MCP agent all go through the same check before the turn is recorded." loading="lazy">
   </div>
 </div></section>
 
-<section id="night" class="alt"><div class="w">
+<section id="different" class="alt"><div class="w">
+  <h2>How it's different</h2>
+  <p class="intro">Factory shift logbooks already exist, and some ask the next person to confirm the handover or add an AI summary. Vicis Works does those too. This is what it adds.</p>
+  <div class="trust">
+    <div><h3>Read and sign, wherever you take over</h3><p>The next supervisor confirms each must-know item before taking the turn. The same step holds on the Shift Board, in Rovo and through any agent connected over MCP. We know of no other shift handover tool that carries it through to AI agents.</p></div>
+    <div><h3>Made for production lines, inside Atlassian</h3><p>The handover apps already on the Atlassian Marketplace are for IT support teams. Vicis Works is for the shift change on a factory floor: lines, machines, safety and quality holds.</p></div>
+    <div><h3>AI that writes, for people who decide</h3><p>Ask Vicis briefs the incoming shift, drafts the outgoing supervisor's handover, and turns rough notes into a clear report. You read it, change it, and post it.</p></div>
+    <div><h3>No new place to type</h3><p>The handover is built from what the plant already logs in Jira, with last time's fix shown when a machine fails the same way again. Fixed rules, not AI, decide what matters most.</p></div>
+  </div>
+  <p class="limits"><b>What it doesn't do yet:</b> there is no mobile app and no voice input, and no plant uses it in production yet. It was built for Codegeist 2026 and tested on demo data.</p>
+</div></section>
+
+<section id="night"><div class="w">
   <h2>One night on Line 3</h2>
   <p class="intro">The demo story Vicis Works sets up on any Jira site, placed on the shift that just ended.</p>
   <ol class="night">
@@ -67,19 +79,19 @@
   </ol>
 </div></section>
 
-<section><div class="w">
+<section class="alt"><div class="w">
   <h2>Works where your team already works</h2>
   <p class="intro">One handover, wherever people look. No new system to keep up to date.</p>
   <div class="grid4">
     <div class="card"><h3>Shift Board in Jira</h3><p>Start of shift, Lines, End of shift and Settings: one tab for each job.</p></div>
     <div class="card"><h3>Vicis in Rovo</h3><p>Ask about a machine, take the turn, or leave a note in plain words.</p><q>Has Moulder-07 overheated before?</q></div>
-    <div class="card"><h3>Any AI agent</h3><p>Five tools through Atlassian's MCP support, with an open skill file.</p></div>
+    <div class="card"><h3>Any AI agent</h3><p>The same actions as tools through Atlassian's MCP support, with an open skill file.</p></div>
     <div class="card"><h3>Confluence record</h3><p>Each handover is published as a page and kept as it was handed over.</p></div>
   </div>
   <div class="wide"><img src="img/vicis-diagram-handover.png" alt="How a handover moves: work is logged in Jira, the outgoing supervisor leaves notes, Vicis builds the handover when the shift ends, and the next supervisor takes the turn." loading="lazy"></div>
 </div></section>
 
-<section id="trust" class="alt"><div class="w">
+<section id="trust"><div class="w">
   <h2>Why you can trust it</h2>
   <p class="intro">A handover tool has to be predictable. So Vicis Works keeps it simple.</p>
   <div class="trust">
@@ -91,7 +103,7 @@
   <div class="wide"><img src="img/vicis-diagram-platform.png" alt="Built on Atlassian with no outside servers: Jira, the Vicis Works Forge app and Confluence inside your site; AI agents connect through the MCP tools." loading="lazy"></div>
 </div></section>
 
-<section id="start"><div class="w">
+<section id="start" class="alt"><div class="w">
   <h2>Get started in three steps</h2>
   <p class="intro">You'll need a Jira site you can install apps on. Confluence and Rovo are optional.</p>
   <ol class="steps">

@@ -48,6 +48,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;marg
 .trust div{border-top:2px solid var(--ink);padding-top:14px}
 .trust h3{font-size:18px;margin:0 0 6px}
 .trust p{margin:0;color:var(--body)}
+.limits{margin:32px 0 0;max-width:900px;color:var(--body);font-size:15.5px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;margin-bottom:12px}
