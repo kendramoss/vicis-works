@@ -8,11 +8,12 @@
 <meta property="og:title" content="Vicis Works: no shift should start blind">
 <meta property="og:description" content="Shift handovers built from Jira, with a read-and-sign safety check for people and AI agents.">
 <meta property="og:image" content="https://kendramoss.github.io/vicis-works/img/vicis-diagram-gate.png">
+<link rel="icon" type="image/svg+xml" href="img/vicis-mark.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="nav"><div class="w">
-  <a class="brand" href="#"><span class="mark" aria-hidden="true">V</span>Vicis Works</a>
+  <a class="brand" href="#"><img class="mark" src="img/vicis-mark.svg" alt="" width="34" height="34">Vicis Works</a>
   <nav aria-label="Page"><a href="#features">Features</a><a href="#night">One night</a><a href="#trust">Trust</a><a href="#start">Get started</a><a href="technical.html">Technical</a></nav>
 </div></header>
 
@@ -50,7 +51,7 @@
   </div>
   <div class="feat">
     <div class="txt"><span class="tag">A check AI can't skip</span><h3>People and agents, one rule</h3>
-      <p>Ask Vicis in Rovo, or any AI agent connected through MCP, such as Claude, to take the turn. Nothing is recorded until the person has confirmed each must-know item. The agent can't confirm for them.</p></div>
+      <p>Ask Vicis in Rovo, or any AI agent connected through MCP, such as Claude, to take the turn. Nothing is recorded until every must-know item is marked as confirmed. Agents are told never to confirm for them.</p></div>
     <img src="img/vicis-diagram-gate.png" alt="One safety check for people and agents: the Shift Board, Vicis in Rovo and any MCP agent all go through the same check before the turn is recorded." loading="lazy">
   </div>
 </div></section>
@@ -73,7 +74,7 @@
   <div class="grid4">
     <div class="card"><h3>Shift Board in Jira</h3><p>Start of shift, Lines, End of shift and Settings: one tab for each job.</p></div>
     <div class="card"><h3>Vicis in Rovo</h3><p>Ask about a machine, take the turn, or leave a note in plain words.</p><q>Has Moulder-07 overheated before?</q></div>
-    <div class="card"><h3>Any AI agent</h3><p>Five tools through Atlassian's MCP support, with an open skill file.</p></div>
+    <div class="card"><h3>Any AI agent</h3><p>Eight tools through Atlassian's MCP support, with an open skill file.</p></div>
     <div class="card"><h3>Confluence record</h3><p>Each handover is published as a page and kept as it was handed over.</p></div>
   </div>
   <div class="wide"><img src="img/vicis-diagram-handover.png" alt="How a handover moves: work is logged in Jira, the outgoing supervisor leaves notes, Vicis builds the handover when the shift ends, and the next supervisor takes the turn." loading="lazy"></div>
@@ -83,7 +84,7 @@
   <h2>Why you can trust it</h2>
   <p class="intro">A handover tool has to be predictable. So Vicis Works keeps it simple.</p>
   <div class="trust">
-    <div><h3>No outside servers</h3><p>It runs entirely on Atlassian. Plant data stays inside your Atlassian site.</p></div>
+    <div><h3>No outside servers</h3><p>It runs entirely on Atlassian. Outside AI agents can connect only if your site admin allows it.</p></div>
     <div><h3>Your own Jira permissions</h3><p>Every request is checked against what that person can see and do in Jira.</p></div>
     <div><h3>Plain rules, not guesses</h3><p>Fixed rules rank what matters, so the board gives the same answer every time, even with AI switched off.</p></div>
     <div><h3>Built on safety guidance</h3><p>It follows the <a href="https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm">UK HSE's advice on shift handover</a>: prepare, hand over in writing, cross-check.</p></div>
@@ -105,6 +106,7 @@
 <footer><div class="w">
   <p><b>Vicis Works</b>. <i>Vicis</i> is Latin for "a turn": every shift is a turn.</p>
   <p>Vicis Works supports the shift handover. It doesn't replace the face-to-face handover, the walk of the line, or your plant's own safety procedures.</p>
+  <p class="legal"><a href="support.html">Support</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
 </div></footer>
 </body>
 </html>

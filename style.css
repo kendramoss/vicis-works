@@ -7,8 +7,8 @@ a{color:var(--blue)}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
 header.nav{border-bottom:1px solid var(--line)}
 header.nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark{width:26px;height:26px;border-radius:6px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:15px}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:6px}
+.mark{width:34px;height:34px;display:block}
 .nav nav a{color:var(--dim);text-decoration:none;margin-left:22px;font-size:15px}
 .nav nav a:hover{color:var(--ink)}
 .hero{padding:72px 0 64px;background:linear-gradient(#eef1f4 1px,transparent 1px) 0 0/100% 32px}
@@ -89,3 +89,12 @@ footer p{margin:0;max-width:44em}
 .facts b{display:block;font-size:22px;color:var(--ink)}.facts span{font-size:14px;color:var(--dim)}
 .nav nav a.on{color:var(--ink);font-weight:600}
 @media(max-width:860px){.doc{grid-template-columns:1fr}.toc{display:none}}
+
+/* support, privacy and terms pages */
+.doc.plain{display:block;max-width:808px;padding:48px 24px 80px}
+.doc.plain h2{font-size:24px;margin:40px 0 10px;padding-top:0;border-top:0}
+.doc.plain h3{margin:22px 0 4px}
+.doc.plain .intro{margin-bottom:20px}
+.doc.plain .btn.primary{color:#fff}
+.doc.plain li{margin-bottom:6px}
+.legal a{margin-right:16px}
