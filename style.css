@@ -91,10 +91,21 @@ footer p{margin:0;max-width:44em}
 @media(max-width:860px){.doc{grid-template-columns:1fr}.toc{display:none}}
 
 /* support, privacy and terms pages */
-.doc.plain{display:block;max-width:808px;padding:48px 24px 80px}
+.doc.plain{display:block;padding:48px 24px max(80px,calc(50vh - 178px)) 312px}
+.doc.plain article{max-width:760px}
 .doc.plain h2{font-size:24px;margin:40px 0 10px;padding-top:0;border-top:0}
 .doc.plain h3{margin:22px 0 4px}
 .doc.plain .intro{margin-bottom:20px}
 .doc.plain .btn.primary{color:#fff}
 .doc.plain li{margin-bottom:6px}
 .legal a{margin-right:16px}
+.doc.plain h2{scroll-margin-top:calc(50vh - 18px)}
+.doc.plain h2:focus{outline:none}
+/* The menu stays in the middle of the screen and stops short of the header and footer. */
+.side{position:fixed;left:max(24px,calc(50vw - 536px));top:50%;transform:translateY(-50%);width:248px;max-height:calc(100vh - 270px);overflow-y:auto;scrollbar-width:thin;
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px;font-size:14.5px;line-height:1.35}
+.side b{display:block;padding:0 10px 8px}
+.side a{display:block;color:var(--dim);text-decoration:none;padding:6px 10px;border-radius:6px}
+.side a:hover{color:var(--ink);background:var(--soft)}
+.side a.on{color:var(--blue);background:#eaf2ff;font-weight:600}
+@media(max-width:960px){.side{display:none}.doc.plain{padding:48px 24px 80px}.doc.plain h2{scroll-margin-top:24px}}
