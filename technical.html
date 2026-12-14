@@ -13,12 +13,13 @@
 <body>
 <header class="nav"><div class="w">
   <a class="brand" href="index.html"><img class="mark" src="img/vicis-mark.svg" alt="" width="34" height="34">Vicis Works</a>
-  <nav aria-label="Site"><a href="index.html">Product</a><a href="index.html#start">Get started</a><a class="on" href="technical.html" aria-current="page">Technical</a></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+  <nav id="site-menu" aria-label="Site"><a href="index.html">Product</a><a href="index.html#start">Get started</a><a class="on" aria-current="page" href="technical.html">Technical</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
 </div></header>
 
 <main class="w doc">
   <nav class="toc" aria-label="On this page"><b>On this page</b>
-    <a href="#glance">At a glance</a><a href="#arch">Architecture</a><a href="#modules">Forge modules</a><a href="#build">Building a handover</a><a href="#rank">Ranking rules</a><a href="#gate">The safety gate</a><a href="#memory">Plant memory</a><a href="#data">Data model</a><a href="#tools">Rovo actions and MCP</a><a href="#security">Security</a><a href="#tests">Testing</a><a href="#limits">Limits</a>
+    <a href="#glance">At a glance</a><a href="#arch">Architecture</a><a href="#modules">Forge modules</a><a href="#build">Building a handover</a><a href="#rank">Ranking rules</a><a href="#gate">The safety check</a><a href="#memory">Plant memory</a><a href="#data">Data model</a><a href="#tools">Rovo actions and MCP</a><a href="#security">Security</a><a href="#tests">Testing</a><a href="#limits">Limits</a>
   </nav>
   <article>
     <h1>How Vicis Works is built</h1>
@@ -44,7 +45,7 @@
     </tbody></table></div>
 
     <h2 id="arch">Architecture</h2>
-    <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety gate and the permission checks live in one place, so no surface can behave differently from the others.</p>
+    <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety check and the permission checks live in one place, so no surface can behave differently from the others.</p>
     <figure><img src="img/vicis-diagram-platform.png" alt="Inside the Atlassian site: the Jira plant project feeds the Vicis Works Forge app, which posts notes back as comments and publishes pages to Confluence. The app has a Shift Board, a Happened before? panel, a handover builder that runs every 5 minutes, the Vicis Rovo agent, Forge storage and MCP tools, all behind one set of service functions. Any MCP client connects from outside." width="2400" height="1320" loading="lazy"><figcaption>One app inside the Atlassian site. Agents connect through the same eight actions.</figcaption></figure>
     <pre><code>src/
   frontend/   index.jsx (Shift Board), glance.jsx (Happened before?)
@@ -89,7 +90,7 @@ const mustKnow = ranked.filter(
 );</code></pre>
     <p>The most an item can add is 65 points, less than the smallest gap between two kinds (100), so a breakdown can never outrank a safety issue.</p>
 
-    <h2 id="gate">The safety gate</h2>
+    <h2 id="gate">The safety check</h2>
     <p>To take the turn, the incoming supervisor confirms each Must know item. The rule is enforced in the service layer, so it holds on the board, in Rovo and over MCP alike.</p>
     <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It is told never to confirm for them.</figcaption></figure>
     <h3>Only one person can take the turn</h3>
@@ -158,7 +159,7 @@ const mustKnow = ranked.filter(
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
-      <li>The safety gate on every path, and two people taking the turn at the same moment</li>
+      <li>The safety check on every path, and two people taking the turn at the same moment</li>
       <li>Permission checks, including a failed check (read allowed, writes refused)</li>
       <li>Plant memory matching, the Rovo and MCP actions, Confluence pages and the demo story</li>
     </ul>
@@ -178,5 +179,6 @@ const mustKnow = ranked.filter(
   <p>Vicis Works supports the shift handover. It doesn't replace the face-to-face handover, the walk of the line, or your plant's own safety procedures.</p>
   <p class="legal"><a href="support.html">Support</a> <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a></p>
 </div></footer>
+<script src="menu.js"></script>
 </body>
 </html>
