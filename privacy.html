@@ -48,9 +48,10 @@
     <h2 id="what-the-app-stores" tabindex="-1">What the app stores</h2>
     <p>The app uses Forge storage, which Atlassian hosts. It stores:</p>
     <ul>
-      <li><b>Each shift's handover:</b> details of the issues in it, which can include comment text and the names of people assigned to them, who commented or who added photos</li>
+      <li><b>Each shift's handover:</b> details of the issues in it, which can include comment text and the names and account IDs of people assigned to them, who commented or who added photos</li>
       <li><b>Notes for the next shift:</b> the text, the writer's name and account ID, and the time</li>
       <li><b>Reading and sign-off records:</b> who ticked each item as read, who took over or gave it back, and when</li>
+      <li><b>A list of account IDs:</b> whose data the app stores, and since when, so it can be updated or removed</li>
       <li><b>Settings:</b> the plant's shifts, lines, project and time zone. Earlier versions could also save a person's reading language and translated notes.</li>
     </ul>
     <p>The app doesn't ask for email addresses or passwords. Photos stay in Jira. Whatever people type in an issue, comment or note may be stored, so <b>please don't write health details, ID numbers, passwords or other sensitive information</b>.</p>
@@ -62,6 +63,7 @@
     <ul>
       <li><b>People on your site:</b> the app checks each person's Jira permissions for the plant project. If Jira can't answer that check, reading stays open so that a safety item isn't hidden at shift change, and changes are refused. Confluence pages follow your Confluence permissions.</li>
       <li><b>Atlassian:</b> it hosts the app and its storage under <a href="https://www.atlassian.com/legal/privacy-policy">its own privacy policy</a>. Its systems may be in other countries.</li>
+      <li><b>Atlassian's privacy report:</b> once a week the app sends Atlassian the account IDs it stores, with the date the data was read. Atlassian answers which accounts were closed or changed. Atlassian asks this of every app that stores personal data.</li>
       <li><b>AI:</b> questions you ask in Rovo chat are handled by Atlassian's Rovo. If your site admin allows other AI agents to connect, those agents receive the handover data that the person asks for. Their own terms and privacy policies apply, and we don't control them.</li>
       <li><b>Us:</b> we may see error logs through Atlassian. They can include issue keys, search details and error messages. We use them only to run the app and fix problems.</li>
       <li><b>The law:</b> we may share information we hold if the law requires it.</li>
@@ -70,6 +72,7 @@
 
     <h2 id="how-long-it-is-kept" tabindex="-1">How long it is kept</h2>
     <p>Handovers, notes and sign-off records are kept while the app is installed. They are not deleted on a schedule.</p>
+    <p><b>If someone's Atlassian account is closed,</b> the app removes their name and account ID from the handovers, notes and sign-off records it stores. This normally happens within about a week of Atlassian reporting it. The record stays, without saying who it was. If someone's name changes, the app updates it. Names typed inside a note or comment, and names on Confluence pages or in Jira, are not changed: your organization controls those.</p>
     <p>After the app is uninstalled, Atlassian says it keeps the stored data for 28 days so it can be recovered, and then removes it under <a href="https://developer.atlassian.com/platform/forge/storage-reference/hosted-storage-data-lifecycle/">its own storage rules</a>. Jira comments, Jira issues and Confluence pages stay on your site until someone there deletes them.</p>
 
     <h2 id="your-choices" tabindex="-1">Your choices</h2>
