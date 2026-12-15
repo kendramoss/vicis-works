@@ -145,7 +145,7 @@ const mustKnow = ranked.filter(
     <ul>
       <li><b>Who is asking:</b> taken only from the identity Atlassian passes with the call. A call without one gets nothing.</li>
       <li><b>The app reads and writes as itself</b> and checks the person's own Jira permissions on every call (browse, comment, admin), using Jira's permission check API.</li>
-      <li><b>Fail open for reading, closed for writing:</b> if Jira can't answer a permission check, people can still read the handover, so a safety item is never hidden at shift change, but every change is refused.</li>
+      <li><b>Fail closed:</b> if Jira can't answer a permission check (an outage or a rate limit), the app shows nothing and changes nothing, and asks the person to try again in a minute. A busy site can never open the handover to people outside the project.</li>
       <li><b>Admins only:</b> Plant settings and demo data.</li>
       <li><b>No egress:</b> the app declares no outside network access. An outside AI agent can read handover data only if a site admin turns on tools for the app.</li>
     </ul>
@@ -163,7 +163,7 @@ const mustKnow = ranked.filter(
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
       <li>The safety check on every path, and two people taking the turn at the same moment</li>
-      <li>Permission checks, including a failed check (read allowed, writes refused)</li>
+      <li>Permission checks, including a failed check (nothing shown, nothing changed)</li>
       <li>Plant memory matching, the Rovo and MCP actions, Confluence pages and the demo story</li>
     </ul>
 
