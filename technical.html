@@ -33,7 +33,7 @@
       <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
       <div><b>0</b><span>Outside network calls (no egress)</span></div>
       <div><b>8</b><span>Rovo actions, also MCP tools</span></div>
-      <div><b>168</b><span>Automated tests</span></div>
+      <div><b>185</b><span>Automated tests</span></div>
       <div><b>Node 22</b><span>arm64, 256 MB</span></div>
     </div>
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
@@ -61,7 +61,7 @@ skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
 
     <h2 id="modules">Forge modules</h2>
     <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
-      <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Lines, End of shift, Settings</td></tr>
+      <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Open problems, End of shift, Settings</td></tr>
       <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
       <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds and publishes the handover as soon as a shift ends. Checks storage first, so most runs make no Jira call</td></tr>
       <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis, with a prompt that leads with safety and never confirms on a person's behalf</td></tr>
@@ -95,16 +95,16 @@ const mustKnow = ranked.filter(
 
     <h2 id="gate">The safety check</h2>
     <p>To take the turn, the incoming supervisor confirms each Must know item. The rule is enforced in the service layer, so it holds on the board, in Rovo and over MCP alike.</p>
-    <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It is told never to confirm for them.</figcaption></figure>
+    <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It is told never to confirm for them, and a confirmation counts only for an item the app has already sent for that person.</figcaption></figure>
     <h3>Only one person can take the turn</h3>
     <p>A read-then-write would let two people who press at once both win. The turn is saved with a conditional write instead, so the second one fails and that person is told who has it:</p>
     <pre><code>await kvs.set(ackKey(shiftKey), ack, { keyPolicy: 'FAIL_IF_EXISTS' });</code></pre>
 
     <h2 id="memory">Plant memory</h2>
-    <figure><img src="img/vicis-diagram-memory.png" alt="Moulder-07 timeline: a pump trip 88 days ago, a failing thermocouple and blocked filter 41 days ago, and tonight's overheat, with Happened before? showing 2 times in 120 days and last time's fix." width="2400" height="1160" loading="lazy"></figure>
+    <figure><img src="img/vicis-diagram-memory.png" alt="Moulder-07 timeline: an overheating alarm 88 days ago, a failing thermocouple and blocked filter 41 days ago, and tonight's overheat, with Happened before? showing 2 times in 120 days and last time's fix." width="2400" height="1160" loading="lazy"></figure>
     <ul>
       <li><b>Same machine:</b> the <code>machine-…</code> label, e.g. <code>machine-moulder-07</code>.</li>
-      <li><b>Same kind of problem:</b> breakdowns and line-down issues count as the same kind (a failure); safety and quality are matched separately.</li>
+      <li><b>Same kind of problem:</b> breakdowns and line-down issues count as the same kind (a failure); safety and quality are matched separately. The titles must also describe the same fault.</li>
       <li><b>Window:</b> the last 120 days.</li>
       <li><b>The fix:</b> the last comment on the closed issue. Confluence pages with the same machine label are linked as known fixes.</li>
     </ul>
@@ -123,6 +123,7 @@ const mustKnow = ranked.filter(
       <tr><td><code>brief:{project}:{shift}</code></td><td>The handover as built</td></tr>
       <tr><td><code>ack:{project}:{shift}</code></td><td>Who took the turn, and when (conditional write)</td></tr>
       <tr><td><code>reads:{project}:{shift}:{account}</code></td><td>Which Must know items this person has ticked</td></tr>
+      <tr><td><code>shown:{project}:{shift}:{account}</code></td><td>Which Must know items an agent was sent for this person</td></tr>
       <tr><td><code>notes:{project}:{shift}</code></td><td>Comments left for the next shift</td></tr>
       <tr><td><code>latest:{project}</code></td><td>The newest handover's shift key</td></tr>
       <tr><td><code>projectId:{project}</code></td><td>Cached project id for permission checks</td></tr>
@@ -131,7 +132,7 @@ const mustKnow = ranked.filter(
     <h2 id="tools">Rovo actions and MCP tools</h2>
     <div class="tw"><table><thead><tr><th>Action</th><th>Type</th><th>Inputs</th><th>What it does</th></tr></thead><tbody>
       <tr><td>get-shift-brief</td><td>Read</td><td><code>shift</code>: latest, current or a key</td><td>Line status, Must know, safety issues, carry-overs, notes, gaps, who took the turn</td></tr>
-      <tr><td>get-carry-overs</td><td>Read</td><td><code>line</code> (optional)</td><td>Everything still open, longest-open first</td></tr>
+      <tr><td>get-carry-overs</td><td>Read</td><td><code>line</code> (optional)</td><td>What is still open, longest-open first. A busy plant gets the first few and a count per line; name a line for its full list</td></tr>
       <tr><td>get-line-history</td><td>Read</td><td><code>line</code>, <code>machine</code>, <code>days</code> (default 120)</td><td>Past incidents, how they were fixed, related Confluence pages</td></tr>
       <tr><td>take-the-turn</td><td>Update</td><td><code>mustKnowRead</code>: confirmed keys</td><td>Records the turn, or returns the items still to confirm</td></tr>
       <tr><td>leave-handover-note</td><td>Create</td><td><code>note</code>, <code>issueKey</code> (optional)</td><td>Saves a note for the next shift, and posts it on the issue if one is named</td></tr>
@@ -158,7 +159,7 @@ const mustKnow = ranked.filter(
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
-    <p>168 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <p>185 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
