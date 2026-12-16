@@ -33,7 +33,7 @@
       <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
       <div><b>0</b><span>Outside network calls (no egress)</span></div>
       <div><b>8</b><span>Rovo actions, also MCP tools</span></div>
-      <div><b>163</b><span>Automated tests</span></div>
+      <div><b>168</b><span>Automated tests</span></div>
       <div><b>Node 22</b><span>arm64, 256 MB</span></div>
     </div>
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
@@ -115,7 +115,7 @@ const mustKnow = ranked.filter(
       <tr><td>Production line</td><td>Component, e.g. <code>Line 3</code></td></tr>
       <tr><td>Kind of problem</td><td>Label: <code>safety</code>, <code>line-down</code>, <code>quality-hold</code>, <code>breakdown</code>, or the plant's own labels set in Settings</td></tr>
       <tr><td>Machine</td><td>Label starting <code>machine-</code></td></tr>
-      <tr><td>Signed note</td><td>Comment on the issue, signed with the author's name</td></tr>
+      <tr><td>Signed comment</td><td>Comment on the issue, signed with the author's name</td></tr>
       <tr><td>Real event times (demo only)</td><td>Issue property <code>vicis</code>, since Jira can't back-date an issue</td></tr>
     </tbody></table></div>
     <h3>In Forge storage</h3>
@@ -123,7 +123,7 @@ const mustKnow = ranked.filter(
       <tr><td><code>brief:{project}:{shift}</code></td><td>The handover as built</td></tr>
       <tr><td><code>ack:{project}:{shift}</code></td><td>Who took the turn, and when (conditional write)</td></tr>
       <tr><td><code>reads:{project}:{shift}:{account}</code></td><td>Which Must know items this person has ticked</td></tr>
-      <tr><td><code>notes:{project}:{shift}</code></td><td>Notes for the next shift</td></tr>
+      <tr><td><code>notes:{project}:{shift}</code></td><td>Comments left for the next shift</td></tr>
       <tr><td><code>latest:{project}</code></td><td>The newest handover's shift key</td></tr>
       <tr><td><code>projectId:{project}</code></td><td>Cached project id for permission checks</td></tr>
     </tbody></table></div>
@@ -158,7 +158,7 @@ const mustKnow = ranked.filter(
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
-    <p>163 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <p>168 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
