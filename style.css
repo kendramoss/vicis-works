@@ -65,6 +65,14 @@ footer p{margin:0;max-width:44em}
 @media(max-width:520px){.grid4{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+/* landing page: use cases */
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.case{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
+.case h3{font-size:18px;margin:0 0 6px}.case p{margin:0 0 10px;color:var(--body);font-size:15.5px}
+.case ol{margin:0;padding-left:20px;color:var(--body);font-size:15px}.case li{margin:4px 0}
+@media(max-width:860px){.cases{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cases{grid-template-columns:1fr}}
+
 /* technical page */
 .doc{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding:48px 0 80px}
 .toc{position:sticky;top:88px;align-self:start;font-size:14.5px}
