@@ -55,7 +55,7 @@
     <div class="txt"><span class="tag">Read and sign</span><h3>Know what matters before you take over</h3>
       <p>The Shift Board lists the three things to know, plus every other open safety or line-down item. Tick each one as read; only then does <b>Take the turn</b> unlock, with a record of who took over and when.</p>
       <p>Only one person can take the turn, even if two press at once.</p></div>
-    <img src="img/vicis-diagram-ranking.png" alt="How Vicis decides what comes first: safety, then line down, quality hold, breakdown and other tasks, with small extra points for priority, activity and age." loading="lazy">
+    <img src="img/vicis-diagram-ranking.png" alt="How Vicis Works decides what comes first: safety, then line down, quality hold, breakdown and other tasks, with small extra points for priority, activity and age." loading="lazy">
   </div>
   <div class="feat flip">
     <div class="txt"><span class="tag">Plant memory</span><h3>Last time's fix comes with the alarm</h3>
@@ -64,7 +64,7 @@
   </div>
   <div class="feat">
     <div class="txt"><span class="tag">AI that helps</span><h3>Your agent reads the shift. You take over.</h3>
-      <p>Ask Vicis in Rovo, or an AI agent you connect, such as Claude, reads the shift, tells you what matters and writes up your rough notes.</p>
+      <p>Vicis in Rovo, or an AI agent you connect, such as Claude, reads the shift, tells you what matters and writes up your rough notes.</p>
       <p>Taking over stays with a person. Nothing is recorded until every Must know item is marked as read, and agents are told never to do that for you.</p></div>
     <img src="img/vicis-diagram-gate.png" alt="One safety check for people and agents: the Shift Board, Vicis in Rovo and any MCP agent all go through the same check before the turn is recorded." loading="lazy">
   </div>
@@ -91,7 +91,7 @@
     <div class="card"><h3>Any AI agent</h3><p>Eight tools through Atlassian's MCP support, with an open skill file.</p></div>
     <div class="card"><h3>Confluence record</h3><p>Each handover is published as a page and kept as it was handed over.</p></div>
   </div>
-  <div class="wide"><img src="img/vicis-diagram-handover.png" alt="How a handover moves: work is logged in Jira, the outgoing supervisor leaves notes, Vicis builds the handover when the shift ends, and the next supervisor takes the turn." loading="lazy"></div>
+  <div class="wide"><img src="img/vicis-diagram-handover.png" alt="How a handover moves: work is logged in Jira, the outgoing supervisor leaves notes, Vicis Works builds the handover when the shift ends, and the next supervisor takes the turn." loading="lazy"></div>
 </div></section>
 
 <section id="different" class="alt"><div class="w">
@@ -116,6 +116,28 @@
     <div><h3>Built on safety guidance</h3><p>It follows the <a href="https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm">UK HSE's advice on shift handover</a>: prepare, hand over in writing, cross-check.</p></div>
   </div>
   <div class="wide"><img src="img/vicis-diagram-platform.png" alt="Built on Atlassian with no outside servers: Jira, the Vicis Works Forge app and Confluence inside your site; AI agents connect through the MCP tools." loading="lazy"></div>
+</div></section>
+
+<section id="use-cases" class="alt"><div class="w">
+  <h2>Use cases</h2>
+  <p class="intro">Five situations from the made-up demo plant, and the exact steps. Set up the demo first: <a href="#start">Get started</a>.</p>
+  <div class="cases">
+    <div class="case"><h3>Moulder-07 overheats again</h3>
+      <p>Next to Moulder-07, a <b>Happened before</b> box: twice in 120 days, and last time it was a failing TC-3 and a blocked filter.</p>
+      <ol><li>Open the Shift Board. On <b>Start of shift</b>, read the box under Moulder-07.</li><li>On the Jira issue, click <b>Happened before?</b> under Details.</li><li>Ask Vicis: "Has Moulder-07 overheated before?", or describe it in your own words.</li></ol></div>
+    <div class="case"><h3>A safety leak carried across shifts</h3>
+      <p>An open safety item is always on <b>Must know</b>, with how many shifts it has been open. Every incoming supervisor signs for it again.</p>
+      <ol><li>On <b>Start of shift</b>, find the leak beside Conveyor-2.</li><li>Tick <b>I've read</b> on each Must know card.</li><li>Click <b>Take the turn</b>. The board records who took over and when.</li></ol></div>
+    <div class="case"><h3>A night shift with no updates</h3>
+      <p>The palletiser item nobody touched is marked <b>no update last shift</b>, so silence isn't read as "it's fine".</p>
+      <ol><li>On <b>Start of shift</b>, look for <b>no update last shift</b>.</li><li>Near the end of your shift, open <b>End of shift</b>.</li><li>Click <b>Draft handover</b>, change anything, then <b>Post handover</b>.</li></ol></div>
+    <div class="case"><h3>Rough notes into a clear report</h3>
+      <p>"c2 leaking again oil under belt told maint they said tmrw dont run fast" becomes a Breakdown write-up on Conveyor-2, with the note kept underneath word for word.</p>
+      <ol><li>Open Rovo chat and pick <b>Vicis</b>.</li><li>Type "Write up my rough notes:" and the note.</li><li>Read the preview. Correct it, or say yes to save it.</li></ol></div>
+    <div class="case"><h3>Taking the turn away from the PC</h3>
+      <p>In Rovo chat, or an AI assistant connected over MCP, the same rule holds: the agent briefs you, you sign.</p>
+      <ol><li>Ask: "Brief me on the last shift."</li><li>Say: "I'm taking over." The agent lists the Must know items.</li><li>Confirm each one. Only then is the turn recorded in your name.</li></ol></div>
+  </div>
 </div></section>
 
 <section id="start"><div class="w">
