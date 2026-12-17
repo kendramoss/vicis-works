@@ -33,7 +33,7 @@
       <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
       <div><b>0</b><span>Outside network calls (no egress)</span></div>
       <div><b>8</b><span>Rovo actions, also MCP tools</span></div>
-      <div><b>185</b><span>Automated tests</span></div>
+      <div><b>216</b><span>Automated tests</span></div>
       <div><b>Node 22</b><span>arm64, 256 MB</span></div>
     </div>
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
@@ -63,6 +63,7 @@ skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
     <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
       <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Open problems, End of shift, Settings</td></tr>
       <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
+      <tr><td>jira:issuePanel</td><td><code>vicis-issue-photos</code></td><td>The photos on an issue, shown as they are on the board</td></tr>
       <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds and publishes the handover as soon as a shift ends. Checks storage first, so most runs make no Jira call</td></tr>
       <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis, with a prompt that leads with safety and never confirms on a person's behalf</td></tr>
       <tr><td>rovo:mcp</td><td><code>vicis-mcp</code></td><td>The eight actions as MCP tools</td></tr>
@@ -148,7 +149,7 @@ const mustKnow = ranked.filter(
       <li><b>The app reads and writes as itself</b> and checks the person's own Jira permissions on every call (browse, comment, admin), using Jira's permission check API.</li>
       <li><b>Fail closed:</b> if Jira can't answer a permission check (an outage or a rate limit), the app shows nothing and changes nothing, and asks the person to try again in a minute. A busy site can never open the handover to people outside the project.</li>
       <li><b>Admins only:</b> Plant settings and demo data.</li>
-      <li><b>No egress:</b> the app declares no outside network access. An outside AI agent can read handover data only if a site admin turns on tools for the app.</li>
+      <li><b>No egress:</b> the app declares no outside network access. Speaking to the board uses the browser's own speech service, which may send the sound to the browser's maker. An outside AI agent can read handover data only if a site admin turns on tools for the app.</li>
     </ul>
     <div class="tw"><table><thead><tr><th>Scopes</th><th>Why</th></tr></thead><tbody>
       <tr><td>read:jira-work, read:jira-user</td><td>Read the plant project and people's names</td></tr>
@@ -159,13 +160,14 @@ const mustKnow = ranked.filter(
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
-    <p>185 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <p>216 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
       <li>The safety check on every path, and two people taking the turn at the same moment</li>
       <li>Permission checks, including a failed check (nothing shown, nothing changed)</li>
       <li>Plant memory matching, the Rovo and MCP actions, Confluence pages and the demo story</li>
+      <li>The voice commands and the board's layout at different widths</li>
     </ul>
 
     <h2 id="limits">Limits</h2>
