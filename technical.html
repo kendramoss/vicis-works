@@ -33,7 +33,7 @@
       <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
       <div><b>0</b><span>Outside network calls (no egress)</span></div>
       <div><b>8</b><span>Rovo actions, also MCP tools</span></div>
-      <div><b>223</b><span>Automated tests</span></div>
+      <div><b>301</b><span>Automated tests</span></div>
       <div><b>Node 22</b><span>arm64, 256 MB</span></div>
     </div>
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
@@ -140,7 +140,7 @@ const mustKnow = ranked.filter(
       <tr><td><code>flagged:{project}:{issue}</code></td><td>That this issue already got its automatic "happened before" comment</td></tr>
       <tr><td><code>published:{project}:{shift}</code></td><td>For two days, that this handover's Confluence page is done</td></tr>
       <tr><td><code>privacy:…</code></td><td>When the next privacy report is due, and how far a clean-up has got</td></tr>
-      <tr><td><code>latest:{project}</code></td><td>The newest handover's shift key</td></tr>
+      <tr><td><code>newest:{project}</code></td><td>The newest handover's shift key</td></tr>
       <tr><td><code>projectId:{project}</code></td><td>Cached project id for permission checks</td></tr>
     </tbody></table></div>
 
@@ -181,7 +181,7 @@ const mustKnow = ranked.filter(
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
-    <p>223 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <p>301 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
