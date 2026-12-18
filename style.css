@@ -22,6 +22,7 @@ h1{font-size:clamp(38px,5.2vw,60px);line-height:1.04;letter-spacing:-.025em;marg
 .btn.ghost{border:1.5px solid var(--line);color:var(--ink);background:#fff}
 .shot{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px -24px rgba(27,36,48,.35);overflow:hidden}
 .shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:14px;color:var(--dim);padding:10px 14px;text-align:center;border-top:1px solid var(--line)}
 .shot.panel{width:100%;max-width:380px;margin:0 auto}
 section{padding:80px 0}
 section.alt{background:var(--soft)}
@@ -52,7 +53,7 @@ h2{font-size:clamp(28px,3.4vw,38px);line-height:1.15;letter-spacing:-.015em;marg
 .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:12px}
-.steps h3{font-size:18px;margin:0 0 6px}.steps p{margin:0;color:var(--body);font-size:15.5px}
+.steps h3{font-size:18px;margin:0 0 6px}.steps p{margin:0;color:var(--body);font-size:15.5px}.steps p+p{margin-top:10px}
 .wide img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:36px}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--dim);font-size:14.5px}
 footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -85,6 +86,7 @@ footer p{margin:0;max-width:44em}
 .doc p,.doc li{color:var(--body)}
 .doc code{font:14px/1.5 ui-monospace,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
 .doc pre{font:14px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:16px 18px;overflow-x:auto}
+.doc li code{overflow-wrap:anywhere}
 .doc pre code{background:none;padding:0;color:inherit}
 .doc figure{margin:24px 0}.doc figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
 .doc figcaption{font-size:14px;color:var(--dim);margin-top:8px;text-align:center}

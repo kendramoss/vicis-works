@@ -35,7 +35,7 @@
       <a class="btn ghost" href="technical.html">How it's built</a>
     </div>
   </div>
-  <figure class="shot panel"><a href="img/shift-board.png" title="See the full Shift Board"><img src="img/read-and-sign.png" alt="Read and sign on the Shift Board: the oil leak and the quality hold are ticked as read, Moulder-07 is not, so Take the turn is still locked. Opens the full board." width="714" height="1024"></a></figure>
+  <figure class="shot panel"><a href="img/shift-board.png" title="See the full Shift Board"><img src="img/read-and-sign.png" alt="Read and sign on the Shift Board: the oil leak and the quality hold are ticked as read, Moulder-07 is not, so Take the turn is still locked. Opens the full board." width="714" height="1024"></a><figcaption>The demo plant. Its people, machines and incidents are made up.</figcaption></figure>
 </div></div>
 
 <section id="why" class="alt"><div class="w why">
@@ -53,19 +53,19 @@
 
   <div class="feat">
     <div class="txt"><span class="tag">Read and sign</span><h3>Know what matters before you take over</h3>
-      <p>The Shift Board lists the three things to know, plus every other open safety or line-down item. Tick each one as read; only then does <b>Take the turn</b> unlock, with a record of who took over and when.</p>
+      <p>The Shift Board lists the three things to know, plus every other open safety or line-down item. Tick each one as read; only then does <b>Take the turn</b> unlock. Taking the turn means you have read the handover and are now in charge of the shift. The app records who took over and when.</p>
       <p>Only one person can take the turn, even if two press at once.</p></div>
     <img src="img/vicis-diagram-ranking.png" alt="How Vicis Works decides what comes first: safety, then line down, quality hold, breakdown and other tasks, with small extra points for priority, activity and age." loading="lazy">
   </div>
   <div class="feat flip">
     <div class="txt"><span class="tag">Plant memory</span><h3>Last time's fix comes with the alarm</h3>
-      <p>When a machine has had the same kind of problem in the last 120 days, the board shows when, and how it was fixed. A <b>Happened before?</b> panel shows the same on the Jira issue itself, where maintenance already works.</p></div>
+      <p>When a machine has had the same problem in the last 120 days, the board shows when, and how it was fixed. A <b>Happened before?</b> panel shows the same on the Jira issue itself, where maintenance already works.</p></div>
     <img src="img/vicis-diagram-memory.png" alt="Moulder-07 timeline: an overheating alarm 88 days ago, a failing thermocouple and blocked filter 41 days ago, and tonight's overheat, with last time's fix shown." loading="lazy">
   </div>
   <div class="feat">
     <div class="txt"><span class="tag">AI that helps</span><h3>Your agent reads the shift. You take over.</h3>
       <p>Vicis in Rovo, or an AI agent you connect, such as Claude, reads the shift, tells you what matters and writes up your rough notes.</p>
-      <p>Taking over stays with a person. Nothing is recorded until every Must know item is marked as read, and agents are told never to do that for you.</p></div>
+      <p>Nothing is recorded until every Must know item is marked as read. Agents are told to ask you about each one, and never to answer for you.</p></div>
     <img src="img/vicis-diagram-gate.png" alt="One safety check for people and agents: the Shift Board, Vicis in Rovo and any MCP agent all go through the same check before the turn is recorded." loading="lazy">
   </div>
 </div></section>
@@ -76,7 +76,7 @@
   <ol class="night">
     <li><b>00:30</b><span>Hydraulic oil leaks across the walkway beside Conveyor-2. The walkway is taped off.</span></li>
     <li><b>03:10</b><span>Moulder-07's barrel zone 3 hits 265°C. Maintenance cleans a half-blocked filter and restarts at 80% speed: no full speed until thermocouple TC-3 is checked.</span></li>
-    <li><b>04:00</b><span>Quality quarantines 1,200 cap housings with short shots.</span></li>
+    <li><b>04:00</b><span>Quality quarantines 1,200 cap housings with short shots: parts that came out incomplete because the plastic didn't fill the mould.</span></li>
     <li><b>06:35</b><span>Raj, the night supervisor, leaves a note: keep Moulder-07 at 80%.</span></li>
     <li class="now"><b>07:00</b><span>The day supervisor opens the Shift Board, reads and signs the leak, the hold and Moulder-07, and sees that Moulder-07 has overheated twice before. Last time it was TC-3. The check is due by 09:00, and they know it before anyone speeds the line back up.</span></li>
   </ol>
@@ -88,8 +88,8 @@
   <div class="grid4">
     <div class="card"><h3>Shift Board in Jira</h3><p>Start of shift, Open problems, End of shift and Settings: one tab for each job. Photos from the floor show on the board, so the next shift sees the problem for itself. Type, or speak and check the words before they are saved.</p></div>
     <div class="card"><h3>Vicis in Rovo</h3><p>Ask about a machine, take the turn, or leave a note in plain words.</p><q>Has Moulder-07 overheated before?</q></div>
-    <div class="card"><h3>Any AI agent</h3><p>Eight tools through Atlassian's MCP support, with an open skill file.</p></div>
-    <div class="card"><h3>Confluence record</h3><p>Each handover is published as a page and kept as it was handed over.</p></div>
+    <div class="card"><h3>Any AI agent</h3><p>Eight tools through MCP, a standard way for AI agents to use other apps, with a <a href="technical.html#connect">public skill file</a>.</p></div>
+    <div class="card"><h3>Confluence record</h3><p>When a shift ends, its handover is saved as a page in your Confluence space. Reading the board never changes the page.</p></div>
   </div>
   <div class="wide"><img src="img/vicis-diagram-handover.png" alt="How a handover moves: work is logged in Jira, the outgoing supervisor leaves notes, Vicis Works builds the handover when the shift ends, and the next supervisor takes the turn." loading="lazy"></div>
 </div></section>
@@ -98,9 +98,9 @@
   <h2>How it's different</h2>
   <p class="intro">Factory logbooks and other handover apps already exist. This is why a plant on Jira would choose Vicis Works.</p>
   <div class="trust">
-    <div><h3>Read before you take over</h3><p>The next supervisor ticks each Must know item first. It's the same rule on the board, in Rovo chat and through other AI agents.</p></div>
+    <div><h3>Read before you take over</h3><p>The app records a takeover only after each Must know item is ticked as read. It's the same rule on the board, in Rovo chat and through other AI agents.</p></div>
     <div><h3>No typing things twice</h3><p>The handover is built from the work your plant already logs in Jira. There's no second logbook to fill in.</p></div>
-    <div><h3>AI writes, rules decide</h3><p>AI helps with the wording. Fixed rules choose what must be read, so the answer is the same every time.</p></div>
+    <div><h3>AI writes, rules decide</h3><p>AI helps with the wording. Fixed rules choose what must be read, so the same Jira data always gives the same list.</p></div>
     <div><h3>Last time's fix is there</h3><p>When a machine fails the same way again, the board shows how it was fixed before.</p></div>
   </div>
   <p class="note">Not there yet: speaking works in English only, Jira's phone app doesn't show the board (use the phone's browser), and no real plant has used it yet.</p>
@@ -110,9 +110,9 @@
   <h2>Why you can trust it</h2>
   <p class="intro">A handover tool has to be predictable. So Vicis Works keeps it simple.</p>
   <div class="trust">
-    <div><h3>No outside servers</h3><p>It runs entirely on Atlassian. Outside AI agents can connect only if your site admin allows it.</p></div>
-    <div><h3>Your own Jira permissions</h3><p>Every request is checked against what that person can see and do in Jira.</p></div>
-    <div><h3>Plain rules, not guesses</h3><p>Fixed rules rank what matters, so the board gives the same answer every time, even with AI switched off.</p></div>
+    <div><h3>No outside servers</h3><p>It runs entirely on Atlassian. Outside AI agents can connect only if your site admin allows it. If you choose to speak to the board, your browser's own speech service writes the words, and may send your voice to the browser's maker.</p></div>
+    <div><h3>Your own Jira permissions</h3><p>Each time someone uses the app, it checks their Jira permissions for the plant project. If Jira can't confirm them, the app shows nothing and changes nothing.</p></div>
+    <div><h3>Plain rules, not guesses</h3><p>Fixed rules rank what matters. The board works the same with AI switched off.</p></div>
     <div><h3>Built on safety guidance</h3><p>It follows the <a href="https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm">UK HSE's advice on shift handover</a>: prepare, hand over in writing, cross-check.</p></div>
   </div>
   <div class="wide"><img src="img/vicis-diagram-platform.png" alt="Built on Atlassian with no outside servers: Jira, the Vicis Works Forge app and Confluence inside your site; AI agents connect through the MCP tools." loading="lazy"></div>
@@ -126,17 +126,17 @@
       <p>Next to Moulder-07, a <b>Happened before</b> box: twice in 120 days, and last time it was a failing TC-3 and a blocked filter.</p>
       <ol><li>Open the Shift Board. On <b>Start of shift</b>, read the box under Moulder-07.</li><li>On the Jira issue, click <b>Happened before?</b> under Details.</li><li>Ask Vicis: "Has Moulder-07 overheated before?", or describe it in your own words.</li></ol></div>
     <div class="case"><h3>A safety leak carried across shifts</h3>
-      <p>An open safety item is always on <b>Must know</b>, with how many shifts it has been open. Every incoming supervisor signs for it again.</p>
+      <p>An open safety item is always on <b>Must know</b>, with how many shifts it has been open. Each incoming supervisor ticks it again before taking the turn.</p>
       <ol><li>On <b>Start of shift</b>, find the leak beside Conveyor-2.</li><li>Tick <b>I've read</b> on each Must know card.</li><li>Click <b>Take the turn</b>. The board records who took over and when.</li></ol></div>
     <div class="case"><h3>A night shift with no updates</h3>
-      <p>The palletiser item nobody touched is marked <b>no update last shift</b>, so silence isn't read as "it's fine".</p>
-      <ol><li>On <b>Start of shift</b>, look for <b>no update last shift</b>.</li><li>Near the end of your shift, open <b>End of shift</b>.</li><li>Click <b>Draft handover</b>, change anything, then <b>Post handover</b>.</li></ol></div>
+      <p>An open item from an earlier shift that nobody has updated is marked, so silence isn't read as "it's fine".</p>
+      <ol><li>On <b>Open problems</b>, find the palletiser under Line 2. It says <b>no update this shift</b>.</li><li>Near the end of your shift, open <b>End of shift</b>.</li><li>Click <b>Draft handover</b>, change anything, then <b>Post handover</b>.</li></ol></div>
     <div class="case"><h3>Rough notes into a clear report</h3>
       <p>"c2 leaking again oil under belt told maint they said tmrw dont run fast" becomes a Breakdown write-up on Conveyor-2, with the note kept underneath word for word.</p>
-      <ol><li>Open Rovo chat and pick <b>Vicis</b>.</li><li>Type "Write up my rough notes:" and the note.</li><li>Read the preview. Correct it, or say yes to save it.</li></ol></div>
+      <ol><li>Open Rovo chat and pick <b>Vicis</b>.</li><li>Type "Write up my rough notes:" and the note.</li><li>Read the preview. Correct it, or say yes to save it as a Jira issue.</li></ol></div>
     <div class="case"><h3>Taking the turn away from the PC</h3>
-      <p>In Rovo chat, or an AI assistant connected over MCP, the same rule holds: the agent briefs you, you sign.</p>
-      <ol><li>Ask: "Brief me on the last shift."</li><li>Say: "I'm taking over." The agent lists the Must know items.</li><li>Confirm each one. Only then is the turn recorded in your name.</li></ol></div>
+      <p>In Rovo chat, or an AI assistant connected over MCP, the same rule holds: the agent briefs you, and you confirm each item.</p>
+      <ol><li>Ask: "Brief me on the last shift."</li><li>Say: "I'm taking over." The agent lists the Must know items.</li><li>Confirm each one. The agent then takes the turn in your name.</li></ol></div>
   </div>
 </div></section>
 
@@ -144,9 +144,9 @@
   <h2>Get started in three steps</h2>
   <p class="intro">You'll need to be an admin of an Atlassian site with Jira and Confluence. Rovo is optional.</p>
   <ol class="steps">
-    <li><h3>Install</h3><p><a href="https://developer.atlassian.com/console/install/1863eba7-363a-4109-9d82-3756a9248dae?signature=AYABeGFWLdnYDxb5mRidnXS4%2BmAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBMB49XyG8DkR7IrsUMsFtjgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDIEVs5m0kvclpPivSAIBEIA7EB8fy25pA7%2BQW7DAx43D3U17LoxK8%2Bi094ojPPetoPlR2b6iUkLRmWdU%2B0zWzt7DCTR34L9Lrskb4zsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHbpMFiuogs60dtdTIWQpEQAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMe%2Fd77CCjglDdw3gMAgEQgDtpHbUEuBrz%2FI%2F7r7muhVlnq5q1TFRDZlH2SjH5vt7G2NJ8YlVeWneKxJv89no8r0xICCewAXJsmudOvQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaspbcicDBjeUpp7djlkLTAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxnHlgpl9IcAsJSCq8CARCAO5x%2FmKVtwbqn4v4wJtQLabHiWkNfDFN77voGZZkoOUfLMFsRY8wjDgLV8WRyUiYdccVf1qDoo7Ns2hYDAgAAAAAMAAAQAAAAAAAAAAAAAAAAABddluURkz6XCLORD2U6qi3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLfP5%2FzlVjYLrMkMBH5icnarD0IMi5Y1P4uM85YhadaRIGu8GtEPOAxlmS5W64%2FMEfk4OsBE8okQGb%2FQoch7rnx5kU%3D&amp;product=confluence&amp;product=jira">Open the install page</a>, click <b>Get app</b> and choose your site. This adds it to Jira and Confluence.</p></li>
-    <li><h3>Set up the demo</h3><p>Open Apps → Vicis Works · Shift Board and click <b>Set up demo data</b>. In about a minute you have the night on Line 3 in your own time zone.</p></li>
-    <li><h3>Take your first turn</h3><p>Read and sign the three must-know items, then take the turn. Or ask Vicis in Rovo: "I'm taking over."</p></li>
+    <li><h3>Install</h3><p><a href="https://developer.atlassian.com/console/install/1863eba7-363a-4109-9d82-3756a9248dae?signature=AYABeGFWLdnYDxb5mRidnXS4%2BmAAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBMB49XyG8DkR7IrsUMsFtjgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDIEVs5m0kvclpPivSAIBEIA7EB8fy25pA7%2BQW7DAx43D3U17LoxK8%2Bi094ojPPetoPlR2b6iUkLRmWdU%2B0zWzt7DCTR34L9Lrskb4zsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgHbpMFiuogs60dtdTIWQpEQAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMe%2Fd77CCjglDdw3gMAgEQgDtpHbUEuBrz%2FI%2F7r7muhVlnq5q1TFRDZlH2SjH5vt7G2NJ8YlVeWneKxJv89no8r0xICCewAXJsmudOvQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaspbcicDBjeUpp7djlkLTAAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxnHlgpl9IcAsJSCq8CARCAO5x%2FmKVtwbqn4v4wJtQLabHiWkNfDFN77voGZZkoOUfLMFsRY8wjDgLV8WRyUiYdccVf1qDoo7Ns2hYDAgAAAAAMAAAQAAAAAAAAAAAAAAAAABddluURkz6XCLORD2U6qi3%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADLfP5%2FzlVjYLrMkMBH5icnarD0IMi5Y1P4uM85YhadaRIGu8GtEPOAxlmS5W64%2FMEfk4OsBE8okQGb%2FQoch7rnx5kU%3D&amp;product=confluence&amp;product=jira">Open the install page</a>, click <b>Get app</b>, choose your site, and keep both Jira and Confluence ticked.</p></li>
+    <li><h3>Set up the demo</h3><p>In Jira, open Apps → Vicis Works · Shift Board and click <b>Set up demo data</b>. In about a minute you have the night on Line 3 in your own time zone.</p><p>Does your site already have a project with the key PLANT? If it has issues in it, the board shows those instead. To try the demo apart from them, open <b>Settings</b> first and change the Jira project key and the Confluence space key to keys your site doesn't use.</p></li>
+    <li><h3>Take your first turn</h3><p>Tick the three Must know items as read, then click <b>Take the turn</b>. You are now in charge of the shift. Or ask Vicis in Rovo: "I'm taking over."</p></li>
   </ol>
   <p class="note">Before you install, read the <a href="privacy.html">privacy policy</a> and the <a href="terms.html">terms</a>. Stuck? See <a href="support.html">support</a>.</p>
 </div></section>

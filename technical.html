@@ -48,26 +48,32 @@
     </tbody></table></div>
 
     <h2 id="arch">Architecture</h2>
-    <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety check and the permission checks live in one place, so no surface can behave differently from the others.</p>
+    <p>Every surface (the board, the issue panel, Rovo and MCP) calls the same service functions. The ranking rules, the safety check and the permission checks live in one place, so the same rules apply everywhere.</p>
     <figure><img src="img/vicis-diagram-platform.png" alt="Inside the Atlassian site: the Jira plant project feeds the Vicis Works Forge app, which posts notes back as comments and publishes pages to Confluence. The app has a Shift Board, a Happened before? panel, a handover builder that runs every 5 minutes, the Vicis Rovo agent, Forge storage and MCP tools, all behind one set of service functions. Any MCP client connects from outside." width="2400" height="1320" loading="lazy"><figcaption>One app inside the Atlassian site. Agents connect through the same eight actions.</figcaption></figure>
     <pre><code>src/
-  frontend/   index.jsx (Shift Board), glance.jsx (Happened before?)
-  index.js    Forge entry points: resolver, scheduler, actions
+  frontend/   index.jsx (Shift Board), glance.jsx (Happened before?), issuePhotos.jsx (Photos)
+  viewer/     the photo viewer page
+  voice/      the voice popup page
+  index.js    Forge entry points: resolver, scheduled jobs, actions, workflow checks
   resolvers/  board calls: getBoard, refreshBoard, markRead, acknowledge, leaveNote, …
-  actions/    the eight Rovo / MCP actions
-  services/   handover, turn, permissions, store, jira, confluence, demo, settings
+  actions/    the reading actions: shift brief, carry-overs, line history
+  services/   handover, turn, notes, draft, report, permissions, store, jira, confluence, demo, settings, privacy
   lib/        brief (ranking), shifts (plant time), config, demoStory, match
-skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
+skills/vicis-works/SKILL.md   skill file for any agent</code></pre>
 
     <h2 id="modules">Forge modules</h2>
     <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
       <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Open problems, End of shift, Settings</td></tr>
       <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
       <tr><td>jira:issuePanel</td><td><code>vicis-issue-photos</code></td><td>The photos on an issue, shown as they are on the board</td></tr>
-      <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds and publishes the handover as soon as a shift ends. Checks storage first, so most runs make no Jira call</td></tr>
-      <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis, with a prompt that leads with safety and never confirms on a person's behalf</td></tr>
+      <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds the handover when a shift ends and saves it as a Confluence page. If Confluence doesn't save it, the job tries again for about 3 hours after the shift ends. It checks storage first, so most runs make no Jira call</td></tr>
+      <tr><td>scheduledTrigger</td><td><code>vicis-privacy-report</code></td><td>Every hour: checks whether the weekly report of stored account IDs is due, and removes or updates people whose accounts were closed or changed</td></tr>
+      <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis. Its instructions say to lead with safety and never to confirm for the person</td></tr>
+      <tr><td>action</td><td>8 actions</td><td>What Vicis and other agents can do (<a href="#tools">list below</a>)</td></tr>
       <tr><td>rovo:mcp</td><td><code>vicis-mcp</code></td><td>The eight actions as MCP tools</td></tr>
-      <tr><td>function</td><td>7 handlers</td><td>Resolver, scheduler, and one handler per action</td></tr>
+      <tr><td>jira:workflowValidator</td><td><code>vicis-fix-required</code></td><td>If an admin adds it to the workflow: a breakdown or line-down issue can't close until someone has written a comment on it. Jira asks for how it was fixed</td></tr>
+      <tr><td>jira:workflowValidator</td><td><code>vicis-signed-before-close</code></td><td>If an admin adds it to the workflow: a safety issue in the latest handover can't close until that handover is signed</td></tr>
+      <tr><td>function</td><td>13 handlers</td><td>The resolver, two scheduled jobs, eight actions and two workflow checks</td></tr>
     </tbody></table></div>
 
     <h2 id="build">Building a handover</h2>
@@ -76,8 +82,8 @@ skills/vicis-works/SKILL.md   open skill file for any agent</code></pre>
       <li><b>Read Jira.</b> When a shift ends, the 5-minute job searches the plant project for what was open, raised, updated or closed during it.</li>
       <li><b>Rank.</b> Plain rules order the open items and pick the Must know list (below).</li>
       <li><b>Check for repeats.</b> Each item on a machine is matched against that machine's last 120 days.</li>
-      <li><b>Store and publish.</b> The handover is saved in Forge storage and published as a Confluence page, kept as it was handed over.</li>
-      <li><b>Open fast.</b> The board shows the stored handover at once. If it is more than 15 minutes old, it is rebuilt in the background while people read.</li>
+      <li><b>Store and publish.</b> The handover is saved in Forge storage and as a Confluence page. Reading never changes the page. Only this job, and a Jira admin who clicks <b>Check Jira again</b> or <b>Reset demo story</b>, can write it. Confluence keeps earlier versions in the page history.</li>
+      <li><b>Open fast.</b> The board shows the stored handover at once. If it is more than 15 minutes old, it is rebuilt in the background while people read. It is checked against Jira again before someone signs it. Once the turn is taken, that handover no longer changes.</li>
     </ol>
 
     <h2 id="rank">Ranking rules</h2>
@@ -88,15 +94,15 @@ s += PRIORITY_BONUS[priority] ?? 0;                     // highest 30, high 15
 if (touchedThisShift) s += 10;
 s += Math.min(25, (shiftsOpen - 1) * 5);
 
-// Must know: the top three, plus every other open safety or line-down item.
+// Must know, with the default settings: the top three, plus every other open safety or line-down item.
 const mustKnow = ranked.filter(
   (i, n) =&gt; n &lt; 3 || i.category === 'safety' || i.category === 'line-down',
 );</code></pre>
-    <p>The most an item can add is 65 points, less than the smallest gap between two kinds (100), so a breakdown can never outrank a safety issue.</p>
+    <p>The most an item can add is 65 points, less than the smallest gap between two kinds (100), so a breakdown can never outrank a safety issue. In Settings, a Jira admin can change how many top items are on Must know and which kinds always are. Safety always is. An open safety issue raised after the shift ended is on Must know too, until the turn is taken.</p>
 
     <h2 id="gate">The safety check</h2>
-    <p>To take the turn, the incoming supervisor confirms each Must know item. The rule is enforced in the service layer, so it holds on the board, in Rovo and over MCP alike.</p>
-    <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It is told never to confirm for them, and a confirmation counts only for an item the app has already sent for that person.</figcaption></figure>
+    <p>To take the turn, the incoming supervisor marks each Must know item as read. The app itself checks this on the board, in Rovo and over MCP, and records nothing until every item is marked.</p>
+    <figure><img src="img/vicis-diagram-mcp.png" alt="The supervisor says I'm taking over. The agent calls take-the-turn and is told: not recorded, confirm 3 items first. The agent asks the supervisor, who confirms; the agent calls take-the-turn with the 3 keys, and Vicis Works records who took over and when." width="2400" height="1400" loading="lazy"><figcaption>An agent gets the items back to show the person. It is told never to confirm for them. The app counts a confirmation only for an item it has already sent to that person's agent.</figcaption></figure>
     <h3>Only one person can take the turn</h3>
     <p>A read-then-write would let two people who press at once both win. The turn is saved with a conditional write instead, so the second one fails and that person is told who has it:</p>
     <pre><code>await kvs.set(ackKey(shiftKey), ack, { keyPolicy: 'FAIL_IF_EXISTS' });</code></pre>
@@ -107,11 +113,11 @@ const mustKnow = ranked.filter(
       <li><b>Same machine:</b> the <code>machine-…</code> label, e.g. <code>machine-moulder-07</code>.</li>
       <li><b>Same kind of problem:</b> breakdowns and line-down issues count as the same kind (a failure); safety and quality are matched separately. The titles must also describe the same fault.</li>
       <li><b>Window:</b> the last 120 days.</li>
-      <li><b>The fix:</b> the last comment on the closed issue. Confluence pages with the same machine label are linked as known fixes.</li>
+      <li><b>The fix:</b> the last comment a person wrote on the closed issue, leaving out one-word ones such as "Done". When an agent asks for a machine's history, it also gets links to Confluence pages with the same machine label.</li>
     </ul>
 
     <h2 id="data">Data model</h2>
-    <h3>In Jira: nothing new to fill in</h3>
+    <h3>In Jira: no new fields</h3>
     <div class="tw"><table><thead><tr><th>Plant idea</th><th>Jira field</th></tr></thead><tbody>
       <tr><td>Production line</td><td>Component, e.g. <code>Line 3</code></td></tr>
       <tr><td>Kind of problem</td><td>Label: <code>safety</code>, <code>line-down</code>, <code>quality-hold</code>, <code>breakdown</code>, or the plant's own labels set in Settings</td></tr>
@@ -125,7 +131,15 @@ const mustKnow = ranked.filter(
       <tr><td><code>ack:{project}:{shift}</code></td><td>Who took the turn, and when (conditional write)</td></tr>
       <tr><td><code>reads:{project}:{shift}:{account}</code></td><td>Which Must know items this person has ticked</td></tr>
       <tr><td><code>shown:{project}:{shift}:{account}</code></td><td>Which Must know items an agent was sent for this person</td></tr>
-      <tr><td><code>notes:{project}:{shift}</code></td><td>Comments left for the next shift</td></tr>
+      <tr><td><code>note:{project}:{shift}:{time}</code></td><td>One comment left for the next shift</td></tr>
+      <tr><td><code>signoff:{project}:{time}</code></td><td>One entry in the sign-off history: who, when, and what they confirmed</td></tr>
+      <tr><td><code>settings</code></td><td>Plant settings</td></tr>
+      <tr><td><code>person:{account}</code></td><td>An account ID the app stores something about, and since when, for the weekly privacy report</td></tr>
+      <tr><td><code>new:{project}:{time}</code></td><td>For a day, the IDs of issues the app just created</td></tr>
+      <tr><td><code>demoStory:{project}</code></td><td>The IDs of the demo issues</td></tr>
+      <tr><td><code>flagged:{project}:{issue}</code></td><td>That this issue already got its automatic "happened before" comment</td></tr>
+      <tr><td><code>published:{project}:{shift}</code></td><td>For two days, that this handover's Confluence page is done</td></tr>
+      <tr><td><code>privacy:…</code></td><td>When the next privacy report is due, and how far a clean-up has got</td></tr>
       <tr><td><code>latest:{project}</code></td><td>The newest handover's shift key</td></tr>
       <tr><td><code>projectId:{project}</code></td><td>Cached project id for permission checks</td></tr>
     </tbody></table></div>
@@ -134,29 +148,36 @@ const mustKnow = ranked.filter(
     <div class="tw"><table><thead><tr><th>Action</th><th>Type</th><th>Inputs</th><th>What it does</th></tr></thead><tbody>
       <tr><td>get-shift-brief</td><td>Read</td><td><code>shift</code>: latest, current or a key</td><td>Line status, Must know, safety issues, carry-overs, notes, gaps, who took the turn</td></tr>
       <tr><td>get-carry-overs</td><td>Read</td><td><code>line</code> (optional)</td><td>What is still open, longest-open first. A busy plant gets the first few and a count per line; name a line for its full list</td></tr>
-      <tr><td>get-line-history</td><td>Read</td><td><code>line</code>, <code>machine</code>, <code>days</code> (default 120)</td><td>Past incidents, how they were fixed, related Confluence pages</td></tr>
+      <tr><td>get-line-history</td><td>Read</td><td><code>line</code>, <code>machine</code>, <code>days</code> (default 120), <code>problem</code></td><td>Past incidents, how they were fixed, related Confluence pages</td></tr>
       <tr><td>take-the-turn</td><td>Update</td><td><code>mustKnowRead</code>: confirmed keys</td><td>Records the turn, or returns the items still to confirm</td></tr>
-      <tr><td>leave-handover-note</td><td>Create</td><td><code>note</code>, <code>issueKey</code> (optional)</td><td>Saves a note for the next shift, and posts it on the issue if one is named</td></tr>
+      <tr><td>leave-handover-note</td><td>Create</td><td><code>note</code>, <code>issueKey</code> (optional), <code>draftedByVicis</code> (optional)</td><td>Saves a note for the next shift, and posts it on the issue if one is named</td></tr>
       <tr><td>draft-handover</td><td>Read</td><td>None</td><td>Drafts the outgoing supervisor's note from this shift's Jira work. Saves nothing</td></tr>
-      <tr><td>format-note</td><td>Read</td><td>The note</td><td>Tidies a note into the plant's format by fixed rules. Saves nothing</td></tr>
-      <tr><td>write-up-report</td><td>Create</td><td>Rough notes and answers</td><td>Turns rough notes into a Jira item, previewed first and saved only after the person confirms</td></tr>
+      <tr><td>format-note</td><td>Read</td><td><code>note</code>, <code>issueKey</code> (optional)</td><td>Tidies a note into the plant's format by fixed rules. Saves nothing</td></tr>
+      <tr><td>write-up-report</td><td>Create</td><td><code>roughNote</code>, <code>template</code>, <code>title</code>, <code>line</code>, <code>machine</code>, <code>answers</code>, <code>confirmed</code></td><td>Turns rough notes into a Jira item. It only shows a preview until the agent sends <code>confirmed: true</code>, which agents are told to do only after the person says yes. A write-up with a number the note doesn't have is refused</td></tr>
     </tbody></table></div>
-    <p>An open skill file, <code>skills/vicis-works/SKILL.md</code>, tells any agent how to run a handover with these tools: lead with safety, cite issue keys, and never confirm or write anything the person didn't ask for. To use the MCP tools, a site admin turns on tools for the app at admin.atlassian.com.</p>
+    <h3 id="connect">Connect your own AI agent</h3>
+    <ol>
+      <li>A site admin opens admin.atlassian.com → your site → Connected apps → Vicis Works → View app details → Tools, and clicks <b>Enable tools</b>, for both the Jira and the Confluence installation.</li>
+      <li>Add this address as an MCP server in your AI agent, and sign in:<br><code>https://mcp.atlassian.com/forge/1863eba7-363a-4109-9d82-3756a9248dae</code></li>
+      <li>Set your AI agent to ask you before it saves anything.</li>
+      <li>Give it the <a href="skills/vicis-works/SKILL.txt">skill file</a>, saved as <code>SKILL.md</code>. It tells any agent how to run a handover with these tools: lead with safety, cite issue keys, and never confirm or write anything the person didn't ask for.</li>
+    </ol>
 
     <h2 id="security">Security and permissions</h2>
     <ul>
       <li><b>Who is asking:</b> taken only from the identity Atlassian passes with the call. A call without one gets nothing.</li>
-      <li><b>The app reads and writes as itself</b> and checks the person's own Jira permissions on every call (browse, comment, admin), using Jira's permission check API.</li>
-      <li><b>Fail closed:</b> if Jira can't answer a permission check (an outage or a rate limit), the app shows nothing and changes nothing, and asks the person to try again in a minute. A busy site can never open the handover to people outside the project.</li>
-      <li><b>Admins only:</b> Plant settings and demo data.</li>
+      <li><b>The app reads and writes as itself</b> and checks the person's own Jira permissions for the plant project on every call (browse, comment, create, admin), using Jira's permission check API. Access is checked for the project, not for each issue.</li>
+      <li><b>No answer means no access:</b> if Jira can't confirm a person's access, for example in an outage or at a rate limit, the app shows nothing and changes nothing, and asks the person to try again in a minute.</li>
+      <li><b>Jira admins only:</b> Plant settings, demo data, the sign-off history, and rewriting a Confluence page.</li>
       <li><b>No egress:</b> the app declares no outside network access. Speaking to the board uses the browser's own speech service, which may send the sound to the browser's maker. An outside AI agent can read handover data only if a site admin turns on tools for the app.</li>
     </ul>
     <div class="tw"><table><thead><tr><th>Scopes</th><th>Why</th></tr></thead><tbody>
       <tr><td>read:jira-work, read:jira-user</td><td>Read the plant project and people's names</td></tr>
-      <tr><td>write:jira-work</td><td>Post signed notes as comments</td></tr>
-      <tr><td>storage:app</td><td>Handovers, turns, ticks and notes</td></tr>
-      <tr><td>read/write:page, read:space, search:confluence</td><td>Publish handover pages and find known-fix pages</td></tr>
-      <tr><td>manage:jira-project, manage:jira-configuration, write:project, write:project.component, write:space, write/read:label, write:confluence-content</td><td>Set up demo data: the project, its lines, the issues, the space and labelled pages</td></tr>
+      <tr><td>write:jira-work</td><td>Post signed notes and the automatic "happened before" comment; create reports; add the photos people pick and show them in the report's text; create, close and delete the demo's own issues</td></tr>
+      <tr><td>storage:app</td><td>Handovers, turns, ticks, notes, the sign-off history and settings</td></tr>
+      <tr><td>report:personal-data</td><td>Tell Atlassian which account IDs the app stores, and hear which accounts were closed or changed</td></tr>
+      <tr><td>read:page:confluence, write:page:confluence,<br>read:space:confluence, search:confluence</td><td>Publish handover pages and find known-fix pages</td></tr>
+      <tr><td>manage:jira-project, manage:jira-configuration,<br>write:project:jira, write:project.component:jira,<br>write:space:confluence, write:confluence-content,<br>write:label:confluence, read:label:confluence</td><td>Set up demo data: the project, its lines, the issues, the space and labelled pages</td></tr>
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
@@ -173,7 +194,16 @@ const mustKnow = ranked.filter(
     <h2 id="limits">Limits</h2>
     <ul>
       <li>It reads a plant's work from Jira. A plant that logs breakdowns only in a separate maintenance system needs those issues in Jira first.</li>
+      <li>Each handover reads and ranks the 1,000 latest updated items, plus every open safety and line-down item however old. It carries up to 300, and Must know items are always among them. Past that, it says how many open items are not in it.</li>
       <li>One handover per plant per shift. Plants with a supervisor per line would want one per line.</li>
+      <li>Access is checked per project, not per issue. Plants that hide some issues with Jira issue security levels, or restrict known-fix pages in Confluence, should not rely on those limits inside Vicis Works yet.</li>
+      <li>The Confluence page follows the space's permissions, not Jira's. Anyone who can view the space can read the issue summaries and notes on the page. Pick a space only the plant's people can see.</li>
+      <li>If Confluence is not available for about 3 hours after a shift ends, that handover has no page. The app still keeps it.</li>
+      <li>The app can't see a person say yes to an AI agent. It checks that every Must know item was sent to the agent and then named as read, and trusts the agent to ask.</li>
+      <li>The number check on write-ups reads digits only. Numbers written as words are not checked.</li>
+      <li>The workflow check asks for how it was fixed, but it can't judge the answer. A comment about something else also lets the issue close.</li>
+      <li>Jira's phone app doesn't show the board: use the phone's browser. Speaking works in English only, and needs a browser with a speech service, such as Chrome, Edge or Safari.</li>
+      <li>No real plant has used it yet. Every name, machine and incident in the demo is made up.</li>
       <li>It supports the face-to-face handover and the walk of the line. It doesn't replace them, or a plant's own safety procedures.</li>
     </ul>
     <p><a class="btn primary" href="index.html#start" style="margin-top:12px">Get started</a></p>
