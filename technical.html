@@ -40,7 +40,7 @@
       <tr><td>Shift Board</td><td>Jira global page and space tab in Forge UI Kit (<code>@forge/react</code>), native render</td></tr>
       <tr><td>Happened before? panel</td><td>Jira issue glance in UI Kit</td></tr>
       <tr><td>Handover builder</td><td><code>scheduledTrigger</code> every 5 minutes</td></tr>
-      <tr><td>Vicis</td><td><code>rovo:agent</code> with 8 actions</td></tr>
+      <tr><td>Vicis</td><td><code>rovo:agent</code> with 8 actions and a <code>rovo:skill</code></td></tr>
       <tr><td>MCP tools</td><td><code>rovo:mcp</code>: the same 8 actions, for any MCP client</td></tr>
       <tr><td>Storage</td><td>Forge key-value storage (<code>@forge/kvs</code>)</td></tr>
       <tr><td>Record</td><td>Confluence pages through the Confluence REST API</td></tr>
@@ -72,6 +72,7 @@ skills/vicis-works/SKILL.md   skill file for any agent</code></pre>
       <tr><td>rovo:agent</td><td><code>vicis-agent</code></td><td>Vicis. Its instructions say to lead with safety and never to confirm for the person</td></tr>
       <tr><td>action</td><td>8 actions</td><td>What Vicis and other agents can do (<a href="#tools">list below</a>)</td></tr>
       <tr><td>rovo:mcp</td><td><code>vicis-mcp</code></td><td>The eight actions as MCP tools</td></tr>
+      <tr><td>rovo:skill</td><td><code>vicis-handover-skill</code></td><td>The handover steps from <code>SKILL.md</code>, installed in Rovo and given to Vicis, with the eight actions as its tools</td></tr>
       <tr><td>jira:workflowValidator</td><td><code>vicis-fix-required</code></td><td>If an admin adds it to the workflow: a breakdown or line-down issue can't close until someone has written a comment on it. Jira asks for how it was fixed</td></tr>
       <tr><td>jira:workflowValidator</td><td><code>vicis-signed-before-close</code></td><td>If an admin adds it to the workflow: a safety issue in the latest handover can't close until that handover is signed</td></tr>
       <tr><td>function</td><td>13 handlers</td><td>The resolver, two scheduled jobs, eight actions and two workflow checks</td></tr>
