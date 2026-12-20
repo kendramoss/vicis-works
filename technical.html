@@ -33,11 +33,11 @@
       <div><b>Forge</b><span>Runs entirely on Atlassian</span></div>
       <div><b>0</b><span>Outside network calls (no egress)</span></div>
       <div><b>8</b><span>Rovo actions, also MCP tools</span></div>
-      <div><b>301</b><span>Automated tests</span></div>
+      <div><b>303</b><span>Automated tests</span></div>
       <div><b>Node 22</b><span>arm64, 256 MB</span></div>
     </div>
     <div class="tw"><table><thead><tr><th>Part</th><th>Built with</th></tr></thead><tbody>
-      <tr><td>Shift Board</td><td>Jira global page in Forge UI Kit (<code>@forge/react</code>), native render</td></tr>
+      <tr><td>Shift Board</td><td>Jira global page and space tab in Forge UI Kit (<code>@forge/react</code>), native render</td></tr>
       <tr><td>Happened before? panel</td><td>Jira issue glance in UI Kit</td></tr>
       <tr><td>Handover builder</td><td><code>scheduledTrigger</code> every 5 minutes</td></tr>
       <tr><td>Vicis</td><td><code>rovo:agent</code> with 8 actions</td></tr>
@@ -64,6 +64,7 @@ skills/vicis-works/SKILL.md   skill file for any agent</code></pre>
     <h2 id="modules">Forge modules</h2>
     <div class="tw"><table><thead><tr><th>Module</th><th>Key</th><th>What it does</th></tr></thead><tbody>
       <tr><td>jira:globalPage</td><td><code>vicis-shift-board</code></td><td>The Shift Board: Start of shift, Open problems, End of shift, Settings</td></tr>
+      <tr><td>jira:projectPage</td><td><code>vicis-shift-board-space</code></td><td>The same Shift Board as a tab in the plant's Jira space. In another space, it says which space the board is for</td></tr>
       <tr><td>jira:issueGlance</td><td><code>vicis-plant-memory</code></td><td>Happened before? on each plant issue</td></tr>
       <tr><td>jira:issuePanel</td><td><code>vicis-issue-photos</code></td><td>The photos on an issue, shown as they are on the board</td></tr>
       <tr><td>scheduledTrigger</td><td><code>vicis-handover-scheduler</code></td><td>Every 5 minutes: builds the handover when a shift ends and saves it as a Confluence page. If Confluence doesn't save it, the job tries again for about 3 hours after the shift ends. It checks storage first, so most runs make no Jira call</td></tr>
@@ -181,7 +182,7 @@ const mustKnow = ranked.filter(
     </tbody></table></div>
 
     <h2 id="tests">Testing</h2>
-    <p>301 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
+    <p>303 tests run with Node's built-in test runner and module mocks, with no Atlassian site needed. They cover:</p>
     <ul>
       <li>Shift maths across time zones, daylight saving and both shift patterns</li>
       <li>The ranking rules and the Must know list, including a fourth open safety issue</li>
